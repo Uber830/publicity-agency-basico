@@ -76,18 +76,31 @@ npm run seed   # regenera supabase/migrations/0002_seed.sql
 Para aplicarlas:
 
 ```bash
-supabase db push                       # con la CLI de Supabase
+export SUPABASE_ACCESS_TOKEN="<tu token personal>"
+supabase login                         # o exporta el token de arriba
+supabase link --project-ref urtxdmaumlghwgstpwse
+supabase db push --remote              # la CLI v3 pide --remote para proyectos alojados
 # o pega el contenido en el SQL Editor del panel de Supabase
 ```
 
-Después de aplicar el esquema, crea un usuario en **Authentication → Users** y
-agrégalo como administrador:
+La migración `0001_schema.sql` incluye los permisos de `anon`, `authenticated` y
+`service_role`: la CLI aplica las migraciones con un rol propio que, sin ellos,
+deja las tablas sin lectura ni escritura y la API responde `permission denied`.
+
+Proyecto de Supabase: **web-basico** (`urtxdmaumlghwgstpwse`, región
+`us-west-2`).
+
+Después de aplicar el esquema, el usuario de administración se crea en
+**Authentication → Users** y se registra en la tabla de administradores:
 
 ```sql
 insert into public.admins (user_id, email)
-select id, email from auth.users where email = 'admin@basico.co'
+select id, email from auth.users where email = 'basicoagenciama@gmail.com'
 on conflict (user_id) do nothing;
 ```
+
+Ya existe un administrador con ese correo. Para crear otro, usa la API de
+administración de Supabase o el panel de Authentication.
 
 ## Diseño
 

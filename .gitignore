@@ -21,6 +21,9 @@ shots/
 coverage/
 *.tsbuildinfo
 
+# Datos locales de la CLI de Supabase (enlace al proyecto)
+supabase/.temp/
+
 # Editores y sistema
 .DS_Store
 Thumbs.db

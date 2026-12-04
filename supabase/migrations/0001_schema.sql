@@ -131,6 +131,22 @@ create table if not exists public.admins (
   created_at timestamptz not null default now()
 );
 
+-- ---------------------------------------------------------------------------
+-- Privilegios de los roles de Supabase
+--
+-- La CLI de Supabase aplica las migraciones con un rol propio cuyos permisos
+-- por defecto no incluyen lectura ni escritura para anon, authenticated ni
+-- service_role. Sin estos permisos la API responde "permission denied" y las
+-- políticas de RLS ni siquiera llegan a evaluarse.
+-- ---------------------------------------------------------------------------
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to anon, authenticated, service_role;
+grant all on all sequences in schema public to anon, authenticated, service_role;
+alter default privileges for role postgres in schema public
+  grant all on tables to anon, authenticated, service_role;
+alter default privileges for role postgres in schema public
+  grant all on sequences to anon, authenticated, service_role;
+
 create or replace function public.is_admin()
 returns boolean
 language sql
