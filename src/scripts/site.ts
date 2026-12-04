@@ -160,16 +160,22 @@ function acordeon() {
         const p = otro.querySelector<HTMLElement>(".accordion__panel");
         if (p) {
           p.style.height = p.scrollHeight + "px";
-          setTimeout(() => { p.style.height = "0px"; }, 320);
+          setTimeout(() => {
+            p.style.height = "0px";
+          }, 320);
         }
       });
       if (!abierto) {
         item.classList.add("is-open");
         panel.style.height = panel.scrollHeight + "px";
-        setTimeout(() => { panel.style.height = "auto"; }, 360);
+        setTimeout(() => {
+          panel.style.height = "auto";
+        }, 360);
       } else {
         panel.style.height = panel.scrollHeight + "px";
-        setTimeout(() => { panel.style.height = "0px"; }, 10);
+        setTimeout(() => {
+          panel.style.height = "0px";
+        }, 10);
       }
     });
   });
@@ -229,7 +235,11 @@ function pintarDrawer() {
     vacio.style.color = "var(--muted)";
     vacio.style.fontFamily = "var(--font-mono)";
     vacio.style.fontSize = ".82rem";
-    vacio.innerHTML = "Tu cotización está vacía.<br>Selecciona productos del catálogo.";
+    vacio.append(
+      document.createTextNode("Tu cotización está vacía."),
+      document.createElement("br"),
+      document.createTextNode("Selecciona productos del catálogo."),
+    );
     cuerpo.appendChild(vacio);
   } else {
     cotizacion.forEach((item, i) => {
@@ -433,7 +443,9 @@ function filtros() {
       if (modo === "precio-asc") return pa - pb;
       if (modo === "precio-desc") return pb - pa;
       if (modo === "nombre") {
-        return (a.getAttribute("data-nombre") || "").localeCompare(b.getAttribute("data-nombre") || "");
+        return (a.getAttribute("data-nombre") || "").localeCompare(
+          b.getAttribute("data-nombre") || "",
+        );
       }
       return 0;
     });
@@ -476,7 +488,7 @@ function wizard() {
   const limpiarError = (wrap: Element | null) => {
     if (!wrap) return;
     wrap.classList.remove("has-error");
-    wrap.querySelectorAll(".field__error[data-dinamico=\"1\"]").forEach((el) => el.remove());
+    wrap.querySelectorAll('.field__error[data-dinamico="1"]').forEach((el) => el.remove());
   };
 
   const marcarError = (wrap: Element | null, mensaje: string) => {
@@ -492,7 +504,9 @@ function wizard() {
 
   const validarPaso = (indice: number) => {
     const panel = paneles[indice];
-    const campos = Array.from(panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-required]"));
+    const campos = Array.from(
+      panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-required]"),
+    );
     let ok = true;
     const grupos = new Map<string, { wrap: Element | null; campos: HTMLInputElement[] }>();
 
@@ -533,7 +547,9 @@ function wizard() {
       if (el.type === "radio") {
         if (vistos.has(el.name)) return;
         vistos.add(el.name);
-        const elegido = root.querySelector<HTMLInputElement>('input[name="' + el.name + '"]:checked');
+        const elegido = root.querySelector<HTMLInputElement>(
+          'input[name="' + el.name + '"]:checked',
+        );
         valor = elegido ? elegido.value : "";
       } else {
         valor = el.value;
@@ -554,9 +570,9 @@ function wizard() {
     const valor = (id: string) =>
       (document.getElementById(id) as HTMLInputElement | null)?.value ?? "";
     const tipo = root.querySelector<HTMLInputElement>('input[name="tipo"]:checked');
-    const adicionales = Array.from(root.querySelectorAll<HTMLElement>("[data-adicional].is-checked")).map(
-      (chip) => chip.textContent?.trim() ?? "",
-    );
+    const adicionales = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-adicional].is-checked"),
+    ).map((chip) => chip.textContent?.trim() ?? "");
     return {
       tipo: tipo?.value ?? "",
       cantidad: valor("w-cantidad"),
@@ -729,9 +745,9 @@ function galerias() {
         const url = mini.getAttribute("data-gallery-thumb");
         if (!url) return;
         principal.src = url;
-        miniaturas.querySelectorAll(".product__thumb").forEach((otro) =>
-          otro.classList.remove("is-active"),
-        );
+        miniaturas
+          .querySelectorAll(".product__thumb")
+          .forEach((otro) => otro.classList.remove("is-active"));
         mini.classList.add("is-active");
       });
     });
@@ -744,9 +760,13 @@ function galerias() {
 function toTop() {
   const btn = document.querySelector<HTMLElement>(".to-top");
   if (!btn) return;
-  window.addEventListener("scroll", () => {
-    btn.classList.toggle("is-visible", window.scrollY > 600);
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      btn.classList.toggle("is-visible", window.scrollY > 600);
+    },
+    { passive: true },
+  );
   btn.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });

@@ -6,94 +6,18 @@
  * sesión y los datos con zod antes de escribir en la base de datos.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { normalizeBrand } from "../lib/brand";
+import type { AdminState, Brand, MediaAsset, ProductRow, Quote, ServiceRow } from "../types";
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 
-type Producto = {
-  id: string;
-  name: string;
-  slug: string;
-  category: string;
-  price: number;
-  detail: string;
-  description: string;
-  image_url: string;
-  images: string[];
-  tags: string[];
-  featured: boolean;
-  active: boolean;
-  sort_order: number;
-};
-
-type Servicio = {
-  id: string;
-  title: string;
-  slug: string;
-  index_label: string;
-  summary: string;
-  body: string;
-  chips: string[];
-  checklist: string[];
-  meta: { value: string; label: string }[];
-  image_url: string;
-  active: boolean;
-  sort_order: number;
-};
-
-type LineaCotizacion = {
-  name: string;
-  category: string;
-  detail: string;
-  price: number;
-  quantity: number;
-};
-
-type Cotizacion = {
-  id: string;
-  reference: string;
-  status: string;
-  created_at: string;
-  tipo: string;
-  cantidad: string;
-  fecha: string;
-  detalle: string;
-  producto: string;
-  adicionales: string[];
-  nombre: string;
-  empresa: string;
-  email: string;
-  telefono: string;
-  ciudad: string;
-  notas: string;
-  total_estimate: number;
-  lineas: LineaCotizacion[];
-};
-
-type Medio = {
-  id: string;
-  url: string;
-  path: string;
-  alt: string;
-  size_bytes: number;
-  created_at: string;
-};
-
-type Estado = {
-  productos: Producto[];
-  servicios: Servicio[];
-  cotizaciones: Cotizacion[];
-  medios: Medio[];
-  marca: Record<string, string>;
-  fuente: string;
-};
-
-const estado: Estado = {
+const estado: AdminState = {
   productos: [],
   servicios: [],
   cotizaciones: [],
   medios: [],
-  marca: {},
+  marca: normalizeBrand(null),
   fuente: "—",
 };
 
@@ -162,8 +86,36 @@ function marcado(id: string): boolean {
   const campo = document.getElementById(id) as HTMLInputElement | null;
   return campo ? campo.checked : false;
 }
-function icono(dibujo: string): string {
-  return dibujo;
+const NS_SVG = "http://www.w3.org/2000/svg";
+
+const ICONO_EDITAR = ["M12 20h9", "M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"];
+const ICONO_BORRAR = ["M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"];
+
+/** Icono SVG construido con nodos del DOM, sin HTML interpolado. */
+function svgIcono(dibujos: string[]): SVGElement {
+  const svg = document.createElementNS(NS_SVG, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.9");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  for (const trazo of dibujos) {
+    const nodo = document.createElementNS(NS_SVG, "path");
+    nodo.setAttribute("d", trazo);
+    svg.append(nodo);
+  }
+  return svg;
+}
+
+/** Convierte markup constante en nodos del DOM. Nunca interpola datos. */
+function aFragmento(markup: string): DocumentFragment {
+  const doc = new DOMParser().parseFromString(markup, "text/html");
+  const fragmento = document.createDocumentFragment();
+  for (const nodo of Array.from(doc.body.childNodes)) {
+    fragmento.append(document.importNode(nodo, true));
+  }
+  return fragmento;
 }
 
 let temporizador: number | undefined;
@@ -269,18 +221,18 @@ async function cargarDatos(): Promise<void> {
   marcarEstado("Cargando…", true);
   try {
     const [productos, servicios, cotizaciones, medios, ajustes] = await Promise.all([
-      api<{ productos: Producto[] }>("/api/admin/products"),
-      api<{ servicios: Servicio[] }>("/api/admin/services"),
-      api<{ cotizaciones: Cotizacion[]; source: string }>("/api/admin/quotes"),
-      api<{ medios: Medio[] }>("/api/admin/upload"),
-      api<{ marca: Record<string, string> }>("/api/admin/settings"),
+      api<{ productos: ProductRow[] }>("/api/admin/products"),
+      api<{ servicios: ServiceRow[] }>("/api/admin/services"),
+      api<{ cotizaciones: Quote[]; source: string }>("/api/admin/quotes"),
+      api<{ medios: MediaAsset[] }>("/api/admin/upload"),
+      api<{ marca: Partial<Brand> }>("/api/admin/settings"),
     ]);
 
     estado.productos = productos.productos ?? [];
     estado.servicios = servicios.servicios ?? [];
     estado.cotizaciones = cotizaciones.cotizaciones ?? [];
     estado.medios = medios.medios ?? [];
-    estado.marca = ajustes.marca ?? {};
+    estado.marca = normalizeBrand(ajustes.marca);
     estado.fuente = cotizaciones.source === "supabase" ? "Supabase" : "Respaldo local";
 
     const fuente = $("#adm-fuente");
@@ -357,7 +309,13 @@ function pintarProductos(): void {
   const lista = estado.productos.filter((producto) => {
     if (categoria && producto.category !== categoria) return false;
     if (!busqueda) return true;
-    const texto = (producto.name + " " + producto.detail + " " + producto.tags.join(" ")).toLowerCase();
+    const texto = (
+      producto.name +
+      " " +
+      producto.detail +
+      " " +
+      producto.tags.join(" ")
+    ).toLowerCase();
     return texto.includes(busqueda);
   });
 
@@ -393,7 +351,9 @@ function pintarProductos(): void {
     celdaProducto.append(caja);
 
     const celdaCategoria = crear("td");
-    celdaCategoria.append(crear("span", "adm-badge adm-badge--cat", etiquetaCategoria(producto.category)));
+    celdaCategoria.append(
+      crear("span", "adm-badge adm-badge--cat", etiquetaCategoria(producto.category)),
+    );
 
     const celdaPrecio = crear("td", "adm-mono", "$ " + pesos.format(producto.price));
 
@@ -412,16 +372,12 @@ function pintarProductos(): void {
     editar.type = "button";
     editar.title = "Editar";
     editar.setAttribute("data-editar-producto", producto.id);
-    editar.innerHTML = icono(
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-    );
+    editar.append(svgIcono(ICONO_EDITAR));
     const borrar = crear("button", "adm-iconbtn is-danger");
     borrar.type = "button";
     borrar.title = "Eliminar";
     borrar.setAttribute("data-borrar-producto", producto.id);
-    borrar.innerHTML = icono(
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
-    );
+    borrar.append(svgIcono(ICONO_BORRAR));
     acciones.append(editar, borrar);
     celdaAcciones.append(acciones);
 
@@ -477,9 +433,7 @@ function pintarCotizaciones(): void {
   if (!cuerpo) return;
 
   const filtro = valor("adm-filtro-estado");
-  const lista = estado.cotizaciones.filter(
-    (cotizacion) => !filtro || cotizacion.status === filtro,
-  );
+  const lista = estado.cotizaciones.filter((cotizacion) => !filtro || cotizacion.status === filtro);
 
   const conteo = $("#adm-conteo-cotizaciones");
   if (conteo) {
@@ -501,15 +455,11 @@ function pintarCotizaciones(): void {
 
     const celdaRef = crear("td");
     celdaRef.append(crear("div", "adm-name", cotizacion.reference));
-    celdaRef.append(
-      crear("div", "adm-mono", "$ " + pesos.format(cotizacion.total_estimate || 0)),
-    );
+    celdaRef.append(crear("div", "adm-mono", "$ " + pesos.format(cotizacion.total_estimate || 0)));
 
     const celdaCliente = crear("td");
     celdaCliente.append(crear("div", "adm-name", cotizacion.nombre));
-    celdaCliente.append(
-      crear("div", "adm-mono", cotizacion.empresa || cotizacion.email),
-    );
+    celdaCliente.append(crear("div", "adm-mono", cotizacion.empresa || cotizacion.email));
 
     const celdaTrabajo = crear("td");
     celdaTrabajo.append(crear("div", undefined, cotizacion.tipo));
@@ -574,7 +524,7 @@ function pintarAjustes(): void {
   $$("[data-ajuste]").forEach((campo) => {
     const clave = campo.getAttribute("data-ajuste");
     if (!clave) return;
-    (campo as HTMLInputElement).value = estado.marca[clave] ?? "";
+    (campo as HTMLInputElement).value = estado.marca[clave as keyof Brand] ?? "";
   });
 }
 
@@ -594,7 +544,11 @@ function pintarUltimas(): void {
     const textos = crear("div");
     textos.append(crear("h3", undefined, cotizacion.reference + " · " + cotizacion.nombre));
     textos.append(
-      crear("p", undefined, cotizacion.tipo + " · " + cotizacion.cantidad + " · " + cotizacion.email),
+      crear(
+        "p",
+        undefined,
+        cotizacion.tipo + " · " + cotizacion.cantidad + " · " + cotizacion.email,
+      ),
     );
     const insignia = crear(
       "span",
@@ -615,14 +569,15 @@ let accionModal: { tipo: "producto" | "servicio" | "lectura"; id?: string } = {
   tipo: "producto",
 };
 
-function abrirModal(titulo: string, contenido: string, guardable: boolean): void {
+function abrirModal(titulo: string, contenido: Node, guardable: boolean): void {
   const modal = $("#adm-modal");
   const cuerpo = $("#adm-modal-body");
   const tituloCaja = $("#adm-modal-titulo");
   const boton = $("#adm-modal-guardar");
   if (!modal || !cuerpo) return;
   if (tituloCaja) tituloCaja.textContent = titulo;
-  cuerpo.innerHTML = contenido;
+  cuerpo.textContent = "";
+  cuerpo.append(contenido);
   if (boton) boton.hidden = !guardable;
   modal.classList.add("is-open");
 }
@@ -642,7 +597,7 @@ const FORM_PRODUCTO = [
   '<div class="adm-field"><label for="f-description">Descripción</label><textarea id="f-description" placeholder="Detalle que se muestra en la ficha"></textarea></div>',
   '<div class="adm-field"><label for="f-images">Imágenes (una URL por línea)</label>',
   '<textarea id="f-images" placeholder="/img/papeleria.jpg"></textarea>',
-  '<small>La primera es la imagen principal de la ficha.</small>',
+  "<small>La primera es la imagen principal de la ficha.</small>",
   '<div id="f-preview" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>',
   '<button class="adm-btn adm-btn--ghost adm-btn--sm" type="button" id="f-subir" style="margin-top:10px">Subir imagen</button>',
   '<input id="f-archivo" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml" hidden /></div>',
@@ -669,8 +624,8 @@ const FORM_SERVICIO = [
   "</div>",
 ].join("");
 
-function abrirModalProducto(producto?: Producto): void {
-  abrirModal(producto ? "Editar producto" : "Nuevo producto", FORM_PRODUCTO, true);
+function abrirModalProducto(producto?: ProductRow): void {
+  abrirModal(producto ? "Editar producto" : "Nuevo producto", aFragmento(FORM_PRODUCTO), true);
   accionModal = { tipo: "producto", id: producto?.id };
 
   const selector = $<HTMLSelectElement>("#f-category");
@@ -717,7 +672,10 @@ function abrirModalProducto(producto?: Producto): void {
   });
   imagenes?.addEventListener("blur", () => {
     pintarPreview(
-      (imagenes.value ?? "").split("\n").map((linea) => linea.trim()).filter(Boolean),
+      (imagenes.value ?? "")
+        .split("\n")
+        .map((linea) => linea.trim())
+        .filter(Boolean),
     );
   });
 }
@@ -747,10 +705,13 @@ async function subirDesdeModal(archivo: File): Promise<void> {
     form.append("archivo", archivo);
     form.append("nombre", archivo.name.replace(/\.[^.]+$/, ""));
     form.append("alt", "");
-    const datos = await api<{ medio: Medio }>("/api/admin/upload", { method: "POST", form });
+    const datos = await api<{ medio: MediaAsset }>("/api/admin/upload", { method: "POST", form });
     const campo = document.getElementById("f-images") as HTMLTextAreaElement | null;
     if (campo) {
-      const actuales = campo.value.split("\n").map((linea) => linea.trim()).filter(Boolean);
+      const actuales = campo.value
+        .split("\n")
+        .map((linea) => linea.trim())
+        .filter(Boolean);
       if (!actuales.includes(datos.medio.url)) actuales.push(datos.medio.url);
       campo.value = actuales.join("\n");
     }
@@ -767,8 +728,8 @@ async function subirDesdeModal(archivo: File): Promise<void> {
   }
 }
 
-function abrirModalServicio(servicio?: Servicio): void {
-  abrirModal(servicio ? "Editar servicio" : "Nuevo servicio", FORM_SERVICIO, true);
+function abrirModalServicio(servicio?: ServiceRow): void {
+  abrirModal(servicio ? "Editar servicio" : "Nuevo servicio", aFragmento(FORM_SERVICIO), true);
   accionModal = { tipo: "servicio", id: servicio?.id };
 
   const titulo = document.getElementById("f-title") as HTMLInputElement | null;
@@ -789,56 +750,60 @@ function abrirModalServicio(servicio?: Servicio): void {
   if (chips) chips.value = (servicio?.chips ?? []).join("\n");
   if (checklist) checklist.value = (servicio?.checklist ?? []).join("\n");
   if (meta) {
-    meta.value = (servicio?.meta ?? [])
-      .map((item) => item.value + " | " + item.label)
-      .join("\n");
+    meta.value = (servicio?.meta ?? []).map((item) => item.value + " | " + item.label).join("\n");
   }
   if (imagen) imagen.value = servicio?.image_url ?? "";
   if (orden) orden.value = String(servicio?.sort_order ?? estado.servicios.length + 1);
   if (activo) activo.checked = servicio ? Boolean(servicio.active) : true;
 }
 
-function verCotizacion(cotizacion: Cotizacion): void {
-  const lineas = cotizacion.lineas
-    .map(
-      (linea) =>
-        "<li>" +
-        linea.name +
-        " · " +
-        linea.quantity +
-        " × $" +
-        pesos.format(linea.price) +
-        "</li>",
-    )
-    .join("");
-  const extras = cotizacion.adicionales.length
-    ? "<p><b>Adicionales:</b> " + cotizacion.adicionales.join(", ") + "</p>"
-    : "";
-  const contenido =
-    "<p><b>Referencia:</b> " +
-    cotizacion.reference +
-    "</p>" +
-    "<p><b>Cliente:</b> " +
-    cotizacion.nombre +
-    (cotizacion.empresa ? " (" + cotizacion.empresa + ")" : "") +
-    "</p>" +
-    "<p><b>Contacto:</b> " +
-    cotizacion.email +
-    (cotizacion.telefono ? " · " + cotizacion.telefono : "") +
-    (cotizacion.ciudad ? " · " + cotizacion.ciudad : "") +
-    "</p>" +
-    "<p><b>Trabajo:</b> " +
-    cotizacion.tipo +
-    " · " +
-    cotizacion.cantidad +
-    " · " +
-    cotizacion.fecha +
-    "</p>" +
-    (cotizacion.detalle ? "<p>" + cotizacion.detalle + "</p>" : "") +
-    extras +
-    (lineas ? "<ul>" + lineas + "</ul>" : "") +
-    (cotizacion.notas ? "<p><b>Notas:</b> " + cotizacion.notas + "</p>" : "");
-  abrirModal("Cotización " + cotizacion.reference, contenido, false);
+function verCotizacion(cotizacion: Quote): void {
+  const detalle = crear("div", "adm-detalle");
+
+  /** Párrafo con etiqueta en negrita: el texto siempre entra por textContent. */
+  const parrafo = (etiqueta: string, texto: string): HTMLElement => {
+    const linea = crear("p");
+    linea.append(crear("b", undefined, etiqueta));
+    linea.append(document.createTextNode(" " + texto));
+    return linea;
+  };
+
+  detalle.append(parrafo("Referencia:", cotizacion.reference));
+  detalle.append(
+    parrafo(
+      "Cliente:",
+      cotizacion.nombre + (cotizacion.empresa ? " (" + cotizacion.empresa + ")" : ""),
+    ),
+  );
+  detalle.append(
+    parrafo(
+      "Contacto:",
+      [cotizacion.email, cotizacion.telefono, cotizacion.ciudad].filter(Boolean).join(" · "),
+    ),
+  );
+  detalle.append(
+    parrafo("Trabajo:", cotizacion.tipo + " · " + cotizacion.cantidad + " · " + cotizacion.fecha),
+  );
+  if (cotizacion.detalle) detalle.append(crear("p", undefined, cotizacion.detalle));
+  if (cotizacion.adicionales.length) {
+    detalle.append(parrafo("Adicionales:", cotizacion.adicionales.join(", ")));
+  }
+  if (cotizacion.lineas.length) {
+    const lista = crear("ul");
+    for (const linea of cotizacion.lineas) {
+      lista.append(
+        crear(
+          "li",
+          undefined,
+          linea.name + " · " + linea.quantity + " × $" + pesos.format(linea.price),
+        ),
+      );
+    }
+    detalle.append(lista);
+  }
+  if (cotizacion.notas) detalle.append(parrafo("Notas:", cotizacion.notas));
+
+  abrirModal("Cotización " + cotizacion.reference, detalle, false);
   accionModal = { tipo: "lectura" };
 }
 
@@ -861,10 +826,11 @@ async function guardarModal(): Promise<void> {
           .split("\n")
           .map((linea) => linea.trim())
           .filter(Boolean),
-        image_url: valor("f-images")
-          .split("\n")
-          .map((linea) => linea.trim())
-          .filter(Boolean)[0] ?? "",
+        image_url:
+          valor("f-images")
+            .split("\n")
+            .map((linea) => linea.trim())
+            .filter(Boolean)[0] ?? "",
         tags: valor("f-tags")
           .split(",")
           .map((etiqueta) => etiqueta.trim())
@@ -874,7 +840,10 @@ async function guardarModal(): Promise<void> {
         sort_order: Number(valor("f-sort")) || 0,
       };
       if (accionModal.id) {
-        await api("/api/admin/products", { method: "PATCH", body: { id: accionModal.id, ...cuerpo } });
+        await api("/api/admin/products", {
+          method: "PATCH",
+          body: { id: accionModal.id, ...cuerpo },
+        });
       } else {
         await api("/api/admin/products", { method: "POST", body: cuerpo });
       }
@@ -902,7 +871,10 @@ async function guardarModal(): Promise<void> {
         sort_order: Number(valor("f-sort")) || 0,
       };
       if (accionModal.id) {
-        await api("/api/admin/services", { method: "PATCH", body: { id: accionModal.id, ...cuerpo } });
+        await api("/api/admin/services", {
+          method: "PATCH",
+          body: { id: accionModal.id, ...cuerpo },
+        });
       } else {
         await api("/api/admin/services", { method: "POST", body: cuerpo });
       }
@@ -980,7 +952,6 @@ async function guardarMarca(): Promise<void> {
 
 async function subirMedio(evento: Event): Promise<void> {
   evento.preventDefault();
-  const archivo = valor("adm-archivo");
   const entrada = document.getElementById("adm-archivo") as HTMLInputElement | null;
   const archivoReal = entrada?.files?.[0];
   if (!archivoReal) {
@@ -1000,7 +971,6 @@ async function subirMedio(evento: Event): Promise<void> {
   } catch (error) {
     toast((error as Error).message);
   }
-  void archivo;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1111,7 +1081,9 @@ function registrarEventos(): void {
         .catch(() => toast(url));
       return;
     }
-    const estadoCotizacion = objetivo.closest("[data-estado-cotizacion]") as HTMLSelectElement | null;
+    const estadoCotizacion = objetivo.closest(
+      "[data-estado-cotizacion]",
+    ) as HTMLSelectElement | null;
     if (estadoCotizacion) {
       void cambiarEstadoCotizacion(
         estadoCotizacion.getAttribute("data-estado-cotizacion") ?? "",
