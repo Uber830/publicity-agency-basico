@@ -4,9 +4,13 @@ Sitio público y panel de administración para **Básico**, agencia de impresió
 y comunicación visual en Colombia. El diseño (paleta, tipografías, texturas y
 contenido) viene del diseño entregado y se aplica tal cual.
 
-Stack: **Astro** en modo SSR, **Tailwind CSS v4** (solo utilidades),
-**TypeScript**, **Supabase** (base de datos, Storage y Auth) y **Zod** para
-validar todo lo que entra por la API.
+Stack: **Astro** en modo SSR sobre **Cloudflare Workers**, **Tailwind CSS v4**
+(solo utilidades), **TypeScript**, **Supabase** (base de datos, Storage y
+Auth) y **Zod** para validar todo lo que entra por la API.
+
+El proyecto se despliega como un **Worker** de Cloudflare con los archivos
+estáticos como assets (`wrangler.jsonc`). No hay servidor Node: el código
+del servidor solo usa APIs disponibles en el runtime de Workers.
 
 La cadena de herramientas es **Vite+**: un solo archivo `vite.config.ts` con
 los bloques de `lint` (Oxlint), `fmt` (Oxfmt), `test` (Vitest 5), `check`
@@ -19,8 +23,12 @@ Astro sigue siendo el framework de la aplicación: `npm run dev` y
 ```bash
 npm install
 cp .env.example .env      # completa las claves de tu proyecto de Supabase
-npm run dev               # http://localhost:4321
+npm run dev               # http://localhost:4321 (workerd, el runtime de Cloudflare)
+npm run preview           # sirve la compilación como lo hace Cloudflare
 ```
+
+El desarrollo usa **workerd**, el mismo runtime que ejecuta el Worker en
+producción: lo que ves en local es lo que se despliega.
 
 Variables de entorno:
 
@@ -133,11 +141,60 @@ administración de Supabase o el panel de Authentication.
   `IntersectionObserver`: un scroll rápido nunca deja una sección en opacidad 0.
 - El carrito vive en `localStorage` (`basico_cotizacion`) y se envía al
   cotizador, que a su vez lo registra con `POST /api/cotizacion`.
-- Si Supabase no responde, el sitio sigue funcionando con `src/data/seed.json`
-  y las cotizaciones se guardan en `var/cotizaciones.json`. El panel indica en
-  qué fuente están los datos.
+- Si Supabase no responde, el sitio sigue funcionando con el contenido de
+  `src/data/seed.json`; las cotizaciones, en cambio, solo se guardan cuando la
+  base de datos está disponible (en Cloudflare no hay sistema de archivos).
 - `src/lib/supabase.ts` corta el circuito cuando el proyecto no resuelve por
   DNS (un proyecto pausado no resuelve), así la primera visita no espera.
+
+## Despliegue en Cloudflare
+
+El proyecto es un Worker de Cloudflare con los estáticos como assets. La
+configuración está en `wrangler.jsonc` (`main` apunta al entrypoint del
+adaptador y `assets` a la carpeta de archivos estáticos).
+
+```bash
+npm run build                 # compila (dist/client + dist/server)
+npm run preview:cloudflare    # levanta el Worker en local
+npm run deploy                # publica el Worker
+```
+
+Para desplegar desde la terminal hacen falta un **API token** de Cloudflare y el
+**ID de la cuenta**:
+
+```bash
+npx wrangler login                    # o exporta CLOUDFLARE_API_TOKEN
+npx wrangler deploy
+```
+
+La secret key de Supabase se lee en **runtime** (binding `SUPABASE_SECRET_KEY`)
+y, si no está, del entorno de compilación:
+
+```bash
+npx wrangler secret put SUPABASE_SECRET_KEY
+```
+
+## CI/CD
+
+`.github/workflows/ci-cd.yml` define dos trabajos:
+
+| Trabajo     | Cuándo corre                         | Qué hace                                           |
+| ----------- | ------------------------------------ | -------------------------------------------------- |
+| `calidad`   | Cada push y pull request             | `vp check`, `vp test`, `astro check` y compilación |
+| `desplegar` | Push a `main` (tras pasar `calidad`) | Compila y publica el Worker con `wrangler deploy`  |
+
+En GitHub hay que configurar:
+
+- **Variables** del repositorio (`Settings → Secrets and variables → Actions →
+  Variables`): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
+  `PUBLIC_SITE_URL` y `PUBLIC_WHATSAPP_NUMBER`.
+- **Secretos**: `SUPABASE_SECRET_KEY`, `CLOUDFLARE_API_TOKEN` y
+  `CLOUDFLARE_ACCOUNT_ID`.
+- El entorno `produccion` (opcional, sirve para pedir aprobación antes de
+  desplegar).
+
+El repositorio aún no tiene remoto: los flujos solo se ejecutarán cuando se
+conecte con GitHub (`git remote add origin ...`).
 
 ## Comandos
 
@@ -151,6 +208,8 @@ npm run fmt        # oxfmt (formatea el código)
 npm test           # vitest (modo nodo)
 npm run test:watch # vitest en modo interactivo
 npm run verify     # vp check (formato + lint + tipos) + pruebas
+npm run deploy      # despliega el Worker (wrangler deploy)
+npm run preview:cloudflare  # levanta el Worker en local (wrangler dev)
 npm run seed       # regenera la migración de contenido
 npm run og         # genera public/img/og.png (necesita CHROME_BIN)
 npm run shots      # capturas de todas las vistas en shots/
