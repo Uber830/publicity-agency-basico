@@ -7,7 +7,9 @@
 
 const CART_KEY = "basico_cotizacion";
 
-type CartLine = {
+/** Item del carrito en el navegador: no es el mismo tipo que la línea de
+ *  cotización que viaja a la API. */
+type ItemCarrito = {
   id: string;
   nombre: string;
   categoria: string;
@@ -15,7 +17,7 @@ type CartLine = {
   precio: number;
 };
 
-let cotizacion: CartLine[] = [];
+let cotizacion: ItemCarrito[] = [];
 
 /* ------------------------------------------------------------------ */
 /* Menú móvil                                                        */
@@ -274,7 +276,7 @@ function pintarDrawer() {
   }
 }
 
-function agregar(linea: CartLine) {
+function agregar(linea: ItemCarrito) {
   if (cotizacion.some((i) => i.id === linea.id)) {
     toast("“" + linea.nombre + "” ya está en tu cotización");
     return;
