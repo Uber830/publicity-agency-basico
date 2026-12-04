@@ -5,18 +5,8 @@ import {
   marcarSupabaseArriba,
   marcarSupabaseCaido,
 } from "./supabase";
-import {
-  seedBrand,
-  seedProducts,
-  seedServices,
-  type SeedBrand,
-  type SeedProduct,
-  type SeedService,
-} from "../data/seed";
-
-export type Product = SeedProduct & { id?: string };
-export type Service = SeedService & { id?: string };
-export type Brand = SeedBrand;
+import { categoryLabels, seedBrand, seedProducts, seedServices } from "../data/seed";
+import type { Brand, Category, Product, Service } from "../types";
 
 /** Memoria corta para no repetir consultas en la misma ráfaga de render. */
 type CacheEntry = { at: number; value: unknown };
@@ -121,7 +111,7 @@ export async function getProducts(onlyFeatured = false): Promise<Product[]> {
   );
 }
 
-export async function getCategories(): Promise<{ slug: string; label: string }[]> {
+export async function getCategories(): Promise<Category[]> {
   const products = await getProducts();
   const seen = new Map<string, string>();
   for (const product of products) {
@@ -130,17 +120,9 @@ export async function getCategories(): Promise<{ slug: string; label: string }[]
   return [...seen.keys()].map((slug) => ({ slug, label: categoryLabel(slug) }));
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  impresion: "Impresión",
-  "gran-formato": "Gran formato",
-  pop: "POP y displays",
-  promocionales: "Promocionales",
-  empaques: "Empaques",
-  corporativo: "Marca y corporativo",
-};
-
+/** Etiqueta legible de una categoría del catálogo. */
 export function categoryLabel(slug: string): string {
-  return CATEGORY_LABELS[slug] ?? slug;
+  return categoryLabels[slug] ?? slug;
 }
 
 /** Formatea precios en pesos colombianos, como en el diseño. */

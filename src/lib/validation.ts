@@ -44,7 +44,6 @@ export const productSchema = z.object({
   active: z.coerce.boolean().optional().default(true),
   sort_order: z.coerce.number().int().min(0).max(9999).optional().default(0),
 });
-export type ProductInput = z.infer<typeof productSchema>;
 
 /** Servicio de la agencia. */
 export const serviceSchema = z.object({
@@ -78,7 +77,6 @@ export const serviceSchema = z.object({
   active: z.coerce.boolean().optional().default(true),
   sort_order: z.coerce.number().int().min(0).max(999).optional().default(0),
 });
-export type ServiceInput = z.infer<typeof serviceSchema>;
 
 /** Datos de la empresa, editables desde el panel. */
 export const brandSchema = z.object({
@@ -96,7 +94,6 @@ export const brandSchema = z.object({
   facebook: z.string().trim().max(200).default(""),
   whatsappMensaje: z.string().trim().max(300).default(""),
 });
-export type BrandInput = z.infer<typeof brandSchema>;
 
 /**
  * Línea del catálogo agregada a la cotización.
@@ -111,7 +108,6 @@ export const cartLineSchema = z.object({
   price: z.coerce.number().int().min(0).max(99_999_999).default(0),
   quantity: z.coerce.number().int().min(1, "Mínimo 1 unidad").max(100_000).default(1),
 });
-export type CartLine = z.infer<typeof cartLineSchema>;
 
 /** Cotización completa que llega al endpoint. */
 export const quoteSchema = z.object({
@@ -130,11 +126,9 @@ export const quoteSchema = z.object({
   lineas: z.array(cartLineSchema).max(60).default([]),
   newsletter: z.coerce.boolean().optional().default(false),
 });
-export type QuoteInput = z.infer<typeof quoteSchema>;
 
 /** Estados posibles de una cotización. */
 export const quoteStatusSchema = z.enum(["nueva", "en_proceso", "cotizada", "descartada"]);
-export type QuoteStatus = z.infer<typeof quoteStatusSchema>;
 
 /** Formato de error que consumen los endpoints y el panel. */
 export function flattenIssues(error: z.ZodError) {

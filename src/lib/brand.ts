@@ -1,12 +1,4 @@
-import type { SeedBrand } from "../data/seed";
-
-export type Brand = SeedBrand & {
-  claim: string;
-  telefonoHref: string;
-  direccionCorta: string;
-  whatsappMensaje: string;
-  anio: string;
-};
+import type { Brand } from "../types";
 
 /** Normaliza la marca que llega de la base de datos (puede venir parcial). */
 export function normalizeBrand(raw: Partial<Brand> | null | undefined): Brand {

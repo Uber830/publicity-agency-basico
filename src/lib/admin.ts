@@ -1,10 +1,5 @@
 import { serverClient } from "./supabase";
-
-export type AdminSession = { userId: string; email: string };
-
-export type AdminCheck =
-  | { ok: true; session: AdminSession }
-  | { ok: false; status: number; error: string };
+import type { AdminCheck } from "../types";
 
 /**
  * Valida el token de Supabase Auth que envía el panel y comprueba que el

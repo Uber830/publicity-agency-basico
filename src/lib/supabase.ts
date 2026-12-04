@@ -8,7 +8,7 @@ const TIMEOUT = 3000;
 /** Momento (ms) hasta el que Supabase se considera caído. */
 let caidoHasta = 0;
 
-export function supabaseCaido(): boolean {
+function supabaseCaido(): boolean {
   return Date.now() < caidoHasta;
 }
 

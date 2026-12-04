@@ -7,31 +7,7 @@ import {
   marcarSupabaseArriba,
   marcarSupabaseCaido,
 } from "./supabase";
-import type { CartLine, QuoteInput, QuoteStatus } from "./validation";
-
-export type { QuoteStatus };
-
-export type StoredQuote = {
-  id: string;
-  reference: string;
-  status: QuoteStatus;
-  created_at: string;
-  tipo: string;
-  cantidad: string;
-  fecha: string;
-  detalle: string;
-  producto: string;
-  adicionales: string[];
-  nombre: string;
-  empresa: string;
-  email: string;
-  telefono: string;
-  ciudad: string;
-  notas: string;
-  newsletter: boolean;
-  total_estimate: number;
-  lineas: CartLine[];
-};
+import type { CartLine, Quote, QuoteInput, QuoteStatus } from "../types";
 
 /**
  * Respaldo en archivo para cuando Supabase no responde (proyecto pausado,
@@ -39,17 +15,17 @@ export type StoredQuote = {
  */
 const ARCHIVO_LOCAL = join(process.cwd(), "var", "cotizaciones.json");
 
-async function leerLocales(): Promise<StoredQuote[]> {
+async function leerLocales(): Promise<Quote[]> {
   try {
     const bruto = await readFile(ARCHIVO_LOCAL, "utf8");
     const datos = JSON.parse(bruto);
-    return Array.isArray(datos) ? (datos as StoredQuote[]) : [];
+    return Array.isArray(datos) ? (datos as Quote[]) : [];
   } catch {
     return [];
   }
 }
 
-async function escribirLocales(cotizaciones: StoredQuote[]): Promise<void> {
+async function escribirLocales(cotizaciones: Quote[]): Promise<void> {
   await mkdir(dirname(ARCHIVO_LOCAL), { recursive: true });
   await writeFile(ARCHIVO_LOCAL, JSON.stringify(cotizaciones, null, 2), "utf8");
 }
@@ -82,7 +58,7 @@ async function resolverProductos(client: ReturnType<typeof serverClient>, lineas
   }));
 }
 
-async function guardarEnSupabase(datos: QuoteInput, lineas: CartLine[]): Promise<StoredQuote> {
+async function guardarEnSupabase(datos: QuoteInput, lineas: CartLine[]): Promise<Quote> {
   const client = serverClient();
   const anio = new Date().getFullYear();
   const prefijo = "BAG-" + anio + "-";
@@ -174,14 +150,14 @@ async function guardarEnSupabase(datos: QuoteInput, lineas: CartLine[]): Promise
   throw new Error("No se pudo generar una referencia única para la cotización");
 }
 
-async function guardarEnArchivo(datos: QuoteInput, lineas: CartLine[]): Promise<StoredQuote> {
+async function guardarEnArchivo(datos: QuoteInput, lineas: CartLine[]): Promise<Quote> {
   const locales = await leerLocales();
   const anio = new Date().getFullYear();
   const prefijo = "BAG-" + anio + "-";
   const usados = locales.filter((c) => c.reference.startsWith(prefijo)).length;
   const referencia = prefijo + String(usados + 1).padStart(4, "0");
 
-  const cotizacion: StoredQuote = {
+  const cotizacion: Quote = {
     id: "local-" + Date.now().toString(36),
     reference: referencia,
     status: "nueva",
@@ -259,7 +235,7 @@ type QuoteRow = {
   }[];
 };
 
-function aCotizacion(fila: QuoteRow): StoredQuote {
+function aCotizacion(fila: QuoteRow): Quote {
   return {
     id: fila.id,
     reference: fila.reference,
@@ -292,7 +268,7 @@ function aCotizacion(fila: QuoteRow): StoredQuote {
 
 /** Lista las cotizaciones, de la fuente que esté disponible. */
 export async function listarCotizaciones(): Promise<{
-  cotizaciones: StoredQuote[];
+  cotizaciones: Quote[];
   source: "supabase" | "local";
 }> {
   if (hasSupabaseSecret && (await supabaseAlcanzable())) {
@@ -307,7 +283,10 @@ export async function listarCotizaciones(): Promise<{
       marcarSupabaseArriba();
       return { cotizaciones: (data as QuoteRow[]).map(aCotizacion), source: "supabase" };
     } catch (error) {
-      console.warn("[cotizaciones] Supabase no disponible, se listan las locales:", (error as Error).message);
+      console.warn(
+        "[cotizaciones] Supabase no disponible, se listan las locales:",
+        (error as Error).message,
+      );
       marcarSupabaseCaido();
     }
   }
@@ -318,7 +297,7 @@ export async function listarCotizaciones(): Promise<{
 export async function actualizarEstadoCotizacion(
   id: string,
   status: QuoteStatus,
-): Promise<StoredQuote | null> {
+): Promise<Quote | null> {
   if (hasSupabaseSecret && !id.startsWith("local-")) {
     const client = serverClient();
     const { data, error } = await client
