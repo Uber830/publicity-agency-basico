@@ -25,7 +25,9 @@ lineas.push("-- 0002_seed.sql · contenido inicial del catálogo");
 lineas.push("-- Generado desde src/data/seed.json con scripts/generate-seed-sql.mjs");
 lineas.push("-- No editar a mano: regenera el archivo con el script.");
 lineas.push("");
-lineas.push("insert into public.site_settings (key, value) values ('brand', " + jsonb(seed.brand) + ")");
+lineas.push(
+  "insert into public.site_settings (key, value) values ('brand', " + jsonb(seed.brand) + ")",
+);
 lineas.push("on conflict (key) do update set value = excluded.value;");
 lineas.push("");
 
@@ -54,9 +56,13 @@ lineas.push(
   "insert into public.services (slug, index_label, title, summary, body, chips, checklist, meta, image_url, active, sort_order) values",
 );
 lineas.push(serviciosSql);
-lineas.push("on conflict (slug) do update set index_label = excluded.index_label, title = excluded.title,");
+lineas.push(
+  "on conflict (slug) do update set index_label = excluded.index_label, title = excluded.title,",
+);
 lineas.push("  summary = excluded.summary, body = excluded.body, chips = excluded.chips,");
-lineas.push("  checklist = excluded.checklist, meta = excluded.meta, image_url = excluded.image_url,");
+lineas.push(
+  "  checklist = excluded.checklist, meta = excluded.meta, image_url = excluded.image_url,",
+);
 lineas.push("  active = excluded.active, sort_order = excluded.sort_order;");
 lineas.push("");
 
@@ -87,8 +93,12 @@ lineas.push(
 );
 lineas.push(productosSql);
 lineas.push("on conflict (slug) do update set name = excluded.name, category = excluded.category,");
-lineas.push("  price = excluded.price, detail = excluded.detail, description = excluded.description,");
-lineas.push("  image_url = excluded.image_url, images = excluded.images, tags = excluded.tags, featured = excluded.featured,");
+lineas.push(
+  "  price = excluded.price, detail = excluded.detail, description = excluded.description,",
+);
+lineas.push(
+  "  image_url = excluded.image_url, images = excluded.images, tags = excluded.tags, featured = excluded.featured,",
+);
 lineas.push("  active = excluded.active, sort_order = excluded.sort_order;");
 lineas.push("");
 

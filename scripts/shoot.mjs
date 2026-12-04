@@ -6,7 +6,8 @@ import { chromium } from "playwright-core";
 
 const base = process.env.BASE_URL ?? "http://127.0.0.1:4322";
 const exe =
-  process.env.CHROME_BIN ?? "/home/emperador/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome";
+  process.env.CHROME_BIN ??
+  "/home/emperador/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome";
 
 const vistas = [
   { name: "home", url: "/" },

@@ -47,11 +47,14 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const sinExtension = archivo.name.replace(/\.[^.]+$/, "");
-  const base = slugify(String(form.get("nombre") ?? sinExtension)) || "imagen";
+  const nombreForm = form.get("nombre");
+  const nombre = typeof nombreForm === "string" ? nombreForm : sinExtension;
+  const base = slugify(nombre) || "imagen";
   const extension =
     (archivo.name.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
   const carpeta = new Date().toISOString().slice(0, 7);
-  const path = "productos/" + carpeta + "/" + base + "-" + Date.now().toString(36) + "." + extension;
+  const path =
+    "productos/" + carpeta + "/" + base + "-" + Date.now().toString(36) + "." + extension;
 
   try {
     const client = serverClient();
@@ -62,7 +65,8 @@ export const POST: APIRoute = async ({ request }) => {
 
     const { data: urlData } = client.storage.from("productos").getPublicUrl(path);
     const url = urlData.publicUrl;
-    const alt = String(form.get("alt") ?? "").trim();
+    const altForm = form.get("alt");
+    const alt = (typeof altForm === "string" ? altForm : "").trim();
 
     const { data: registro, error: errorRegistro } = await client
       .from("media_assets")

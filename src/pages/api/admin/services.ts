@@ -16,11 +16,7 @@ async function slugUnico(
   let candidato = raiz;
   let intento = 1;
   for (;;) {
-    const { data } = await client
-      .from("services")
-      .select("id")
-      .eq("slug", candidato)
-      .maybeSingle();
+    const { data } = await client.from("services").select("id").eq("slug", candidato).maybeSingle();
     if (!data || data.id === ignorarId) return candidato;
     intento += 1;
     candidato = raiz + "-" + intento;

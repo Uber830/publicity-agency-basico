@@ -42,7 +42,7 @@ export const PATCH: APIRoute = async ({ request }) => {
       .eq("key", "brand")
       .maybeSingle();
 
-    const marca = { ...seedBrand, ...(actual?.value ?? {}), ...parsed.data };
+    const marca = { ...seedBrand, ...actual?.value, ...parsed.data };
     const { data, error } = await client
       .from("site_settings")
       .upsert({ key: "brand", value: marca }, { onConflict: "key" })

@@ -30,8 +30,8 @@ const html = [
   "font-family:'Inter',sans-serif;display:flex;flex-direction:column;justify-content:space-between;",
   "padding:46px 62px;box-sizing:border-box;position:relative;overflow:hidden;}",
   ".grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url(" +
-  JSON.stringify(svgGrano) +
-  ");}",
+    JSON.stringify(svgGrano) +
+    ");}",
   ".glow{position:absolute;right:-140px;top:-160px;width:620px;height:620px;border-radius:50%;",
   "background:radial-gradient(circle,rgba(255,199,44,.22),transparent 65%);}",
   ".dots{position:absolute;inset:0;opacity:.10;",
