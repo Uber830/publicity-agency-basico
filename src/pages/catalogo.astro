@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { getProducts, getCategories } from "../lib/data";
+
+const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+---
+
+<Base
+  title="Catálogo y precios"
+  description="Todos los productos con precio de referencia: offset, gran formato, POP, promocionales, empaques y marca."
+  current="catalogo"
+>
+  <PageHero
+    breadcrumb="Catálogo"
+    eyebrow="Catálogo y precios base"
+    title="Todos los productos, con precio de referencia"
+    lead="Precios base por unidad, sin IVA y sin instalación. Filtra por línea, busca por producto y arma tu cotización: el precio final lo cerramos con el tiraje y el acabado."
+  />
+
+  <div class="filter-bar">
+    <div class="container">
+      <div class="filter-bar__row">
+        <div class="filter-group">
+          <button class="filter-btn is-active" type="button" data-filtro="todos">Todos</button>
+          {
+            categories.map((cat) => (
+              <button class="filter-btn" type="button" data-filtro={cat.slug}>
+                {cat.label}
+              </button>
+            ))
+          }
+        </div>
+        <div class="filter-group">
+          <div class="search-field">
+            <input type="search" data-buscar placeholder="Buscar producto" aria-label="Buscar producto" />
+          </div>
+          <div class="select-field">
+            <select data-ordenar aria-label="Ordenar">
+              <option value="relevancia">Relevancia</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+              <option value="nombre">Nombre A-Z</option>
+            </select>
+          </div>
+          <span class="result-count" data-resultados>{products.length} productos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--paper" style="padding-top:44px">
+    <div class="container">
+      <h2 class="sr-only">Catálogo de productos con precios base</h2>
+      <div class="grid grid--auto-lg" data-grid-productos data-cat-activa="todos">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+      <div class="empty-state" data-vacio style="display:none">
+        <b>No encontramos ese producto</b>
+        <p>Prueba con otro término o escríbenos: probablemente lo produzcamos igual.</p>
+        <a class="btn btn--sm" href="/contacto">Consultar por WhatsApp</a>
+      </div>
+      <div class="price-band reveal" style="margin-top:48px">
+        <div><b>24 h</b><span>Entrega estándar en papel</span></div>
+        <div><b>48 h</b><span>Entrega con previsualización</span></div>
+        <div><b>500+</b><span>Tarifa por volumen</span></div>
+        <div><b>50 uds</b><span>Pedido mínimo</span></div>
+        <div><b>Bogotá y Sabana</b><span>Entrega e instalación local</span></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Tu cotización"
+    title="Agrega los productos que necesites y te cotizamos juntos"
+    lead="Arma tu pedido desde el catálogo y recibe una sola cotización con el precio final y la fecha de entrega."
+    primary={{ href: "/contacto#cotizador", label: "Ir al cotizador" }}
+    secondary={{ href: "/catalogo", label: "Seguir viendo el catálogo" }}
+  />
+</Base>

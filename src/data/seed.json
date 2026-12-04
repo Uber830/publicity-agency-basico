@@ -1,0 +1,987 @@
+{
+  "products": [
+    {
+      "name": "Tarjetas de presentación",
+      "slug": "tarjetas-de-presentacion",
+      "category": "impresion",
+      "price": 12900,
+      "detail": "Papel 300 g · barniz mate",
+      "description": "Papel 300 g · barniz mate · precio base por unidad, sin IVA.",
+      "image_url": "/img/papeleria.jpg",
+      "tags": [
+        "tarjetas",
+        "presentacion",
+        "papel",
+        "300g",
+        "barniz"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 1,
+      "images": [
+        "/img/papeleria.jpg",
+        "/img/taller.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Volantes y flyers A5",
+      "slug": "volantes-y-flyers-a5",
+      "category": "impresion",
+      "price": 8500,
+      "detail": "Couché 150 g · 4/4",
+      "description": "Couché 150 g · 4/4 · precio base por unidad, sin IVA.",
+      "image_url": "/img/taller.jpg",
+      "tags": [
+        "volantes",
+        "flyers",
+        "a5",
+        "couche"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 2,
+      "images": [
+        "/img/taller.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Brochure o catálogo",
+      "slug": "brochure-o-catalogo",
+      "category": "impresion",
+      "price": 18500,
+      "detail": "Offset 4/4 · 16 páginas",
+      "description": "Offset 4/4 · 16 páginas · precio base por unidad, sin IVA.",
+      "image_url": "/img/taller.jpg",
+      "tags": [
+        "brochure",
+        "catalogo",
+        "offset",
+        "encuadernacion"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 3,
+      "images": [
+        "/img/taller.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Papel membretado",
+      "slug": "papel-membretado",
+      "category": "impresion",
+      "price": 16000,
+      "detail": "Bond 120 g · logo a una tinta",
+      "description": "Bond 120 g · logo a una tinta · precio base por unidad, sin IVA.",
+      "image_url": "/img/papeleria.jpg",
+      "tags": [
+        "papel",
+        "membretado",
+        "bond",
+        "corporativo"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 4,
+      "images": [
+        "/img/papeleria.jpg",
+        "/img/taller.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Catálogos y libros",
+      "slug": "catalogos-y-libros",
+      "category": "impresion",
+      "price": 42000,
+      "detail": "Encuadernación wire-o",
+      "description": "Encuadernación wire-o · precio base por unidad, sin IVA.",
+      "image_url": "/img/taller.jpg",
+      "tags": [
+        "catalogo",
+        "libro",
+        "encuadernacion",
+        "wire"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 5,
+      "images": [
+        "/img/taller.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Sobres y folders",
+      "slug": "sobres-y-folders",
+      "category": "impresion",
+      "price": 9800,
+      "detail": "Cartulina 300 g · solapa",
+      "description": "Cartulina 300 g · solapa · precio base por unidad, sin IVA.",
+      "image_url": "/img/papeleria.jpg",
+      "tags": [
+        "sobres",
+        "folder",
+        "cartulina"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 6,
+      "images": [
+        "/img/papeleria.jpg",
+        "/img/taller.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Tarjetas de cortesía",
+      "slug": "tarjetas-de-cortesia",
+      "category": "impresion",
+      "price": 5500,
+      "detail": "Couché 250 g · barniz selectivo",
+      "description": "Couché 250 g · barniz selectivo · precio base por unidad, sin IVA.",
+      "image_url": "/img/papeleria.jpg",
+      "tags": [
+        "tarjetas",
+        "cortesia"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 7,
+      "images": [
+        "/img/papeleria.jpg",
+        "/img/taller.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Lona o banner 3 x 2 m",
+      "slug": "lona-o-banner-3-x-2-m",
+      "category": "gran-formato",
+      "price": 74000,
+      "detail": "Lona 440 g · con ollado",
+      "description": "Lona 440 g · con ollado · precio base por unidad, sin IVA.",
+      "image_url": "/img/gran-formato.jpg",
+      "tags": [
+        "lona",
+        "banner",
+        "3x2",
+        "ollado"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 8,
+      "images": [
+        "/img/gran-formato.jpg",
+        "/img/rotulacion.jpg",
+        "/img/papeleria.jpg"
+      ]
+    },
+    {
+      "name": "Rotulación vehicular",
+      "slug": "rotulacion-vehicular",
+      "category": "gran-formato",
+      "price": 165000,
+      "detail": "Vinilo cast · instalación",
+      "description": "Vinilo cast · instalación · precio base por unidad, sin IVA.",
+      "image_url": "/img/rotulacion.jpg",
+      "tags": [
+        "rotulacion",
+        "vehicular",
+        "vinilo",
+        "instalacion"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 9,
+      "images": [
+        "/img/rotulacion.jpg",
+        "/img/gran-formato.jpg",
+        "/img/papeleria.jpg"
+      ]
+    },
+    {
+      "name": "Vinilo plotter por m²",
+      "slug": "vinilo-plotter-por-m",
+      "category": "gran-formato",
+      "price": 28000,
+      "detail": "Vinilo adhesivo · plotter 3,2 m",
+      "description": "Vinilo adhesivo · plotter 3,2 m · precio base por unidad, sin IVA.",
+      "image_url": "/img/rotulacion.jpg",
+      "tags": [
+        "vinilo",
+        "plotter",
+        "adhesivo"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 10,
+      "images": [
+        "/img/rotulacion.jpg",
+        "/img/gran-formato.jpg",
+        "/img/papeleria.jpg"
+      ]
+    },
+    {
+      "name": "Rótulo de fachada",
+      "slug": "rotulo-de-fachada",
+      "category": "gran-formato",
+      "price": 320000,
+      "detail": "Letras en relieve o ACM",
+      "description": "Letras en relieve o ACM · precio base por unidad, sin IVA.",
+      "image_url": "/img/rotulacion.jpg",
+      "tags": [
+        "rotulo",
+        "fachada",
+        "relieve",
+        "acm"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 11,
+      "images": [
+        "/img/rotulacion.jpg",
+        "/img/gran-formato.jpg",
+        "/img/papeleria.jpg"
+      ]
+    },
+    {
+      "name": "Banner tipo araña 2,5 m",
+      "slug": "banner-tipo-arana-2-5-m",
+      "category": "gran-formato",
+      "price": 96000,
+      "detail": "Lona 440 g · estructura incluida",
+      "description": "Lona 440 g · estructura incluida · precio base por unidad, sin IVA.",
+      "image_url": "/img/gran-formato.jpg",
+      "tags": [
+        "banner",
+        "araña",
+        "estructura"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 12,
+      "images": [
+        "/img/gran-formato.jpg",
+        "/img/rotulacion.jpg",
+        "/img/papeleria.jpg"
+      ]
+    },
+    {
+      "name": "Roll up 80 x 200",
+      "slug": "roll-up-80-x-200",
+      "category": "pop",
+      "price": 68000,
+      "detail": "Aluminio + lona PX",
+      "description": "Aluminio + lona PX · precio base por unidad, sin IVA.",
+      "image_url": "/img/pop-displays.jpg",
+      "tags": [
+        "roll",
+        "up",
+        "80x200",
+        "aluminio"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 13,
+      "images": [
+        "/img/pop-displays.jpg",
+        "/img/rotulacion.jpg",
+        "/img/acrilico.jpg"
+      ]
+    },
+    {
+      "name": "Display de mostrador",
+      "slug": "display-de-mostrador",
+      "category": "pop",
+      "price": 78000,
+      "detail": "Cartulina rígida 1200 g",
+      "description": "Cartulina rígida 1200 g · precio base por unidad, sin IVA.",
+      "image_url": "/img/pop-displays.jpg",
+      "tags": [
+        "display",
+        "mostrador",
+        "cartulina"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 14,
+      "images": [
+        "/img/pop-displays.jpg",
+        "/img/rotulacion.jpg",
+        "/img/acrilico.jpg"
+      ]
+    },
+    {
+      "name": "Caja LED ultradelgada",
+      "slug": "caja-led-ultradelgada",
+      "category": "pop",
+      "price": 145000,
+      "detail": "Acrílico + LED 12 V",
+      "description": "Acrílico + LED 12 V · precio base por unidad, sin IVA.",
+      "image_url": "/img/pop-displays.jpg",
+      "tags": [
+        "caja",
+        "led",
+        "acrilico",
+        "ultradelgada"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 15,
+      "images": [
+        "/img/pop-displays.jpg",
+        "/img/rotulacion.jpg",
+        "/img/acrilico.jpg"
+      ]
+    },
+    {
+      "name": "Portapendones",
+      "slug": "portapendones",
+      "category": "pop",
+      "price": 52000,
+      "detail": "Base metálica + vinilo",
+      "description": "Base metálica + vinilo · precio base por unidad, sin IVA.",
+      "image_url": "/img/pop-displays.jpg",
+      "tags": [
+        "portapendones",
+        "metalico"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 16,
+      "images": [
+        "/img/pop-displays.jpg",
+        "/img/rotulacion.jpg",
+        "/img/acrilico.jpg"
+      ]
+    },
+    {
+      "name": "Totem vertical",
+      "slug": "totem-vertical",
+      "category": "pop",
+      "price": 118000,
+      "detail": "MDF lacado + vinilo",
+      "description": "MDF lacado + vinilo · precio base por unidad, sin IVA.",
+      "image_url": "/img/pop-displays.jpg",
+      "tags": [
+        "totem",
+        "vertical",
+        "mdf"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 17,
+      "images": [
+        "/img/pop-displays.jpg",
+        "/img/rotulacion.jpg",
+        "/img/acrilico.jpg"
+      ]
+    },
+    {
+      "name": "Esfero personalizado",
+      "slug": "esfero-personalizado",
+      "category": "promocionales",
+      "price": 5200,
+      "detail": "Clip · tinta gel",
+      "description": "Clip · tinta gel · precio base por unidad, sin IVA.",
+      "image_url": "/img/textil.jpg",
+      "tags": [
+        "esfero",
+        "clip",
+        "tinta",
+        "gel"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 18,
+      "images": [
+        "/img/textil.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Agenda corporativa",
+      "slug": "agenda-corporativa",
+      "category": "promocionales",
+      "price": 34000,
+      "detail": "Tapa dura · espiral",
+      "description": "Tapa dura · espiral · precio base por unidad, sin IVA.",
+      "image_url": "/img/textil.jpg",
+      "tags": [
+        "agenda",
+        "corporativo",
+        "espiral"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 19,
+      "images": [
+        "/img/textil.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Mug",
+      "slug": "mug",
+      "category": "promocionales",
+      "price": 28000,
+      "detail": "Cerámica 11 oz · una tinta",
+      "description": "Cerámica 11 oz · una tinta · precio base por unidad, sin IVA.",
+      "image_url": "/img/textil.jpg",
+      "tags": [
+        "mug",
+        "ceramica",
+        "taza"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 20,
+      "images": [
+        "/img/textil.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Gorra bordada",
+      "slug": "gorra-bordada",
+      "category": "promocionales",
+      "price": 39000,
+      "detail": "Bordado a dos colores",
+      "description": "Bordado a dos colores · precio base por unidad, sin IVA.",
+      "image_url": "/img/textil.jpg",
+      "tags": [
+        "gorra",
+        "bordado"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 21,
+      "images": [
+        "/img/textil.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Camiseta serigrafía",
+      "slug": "camiseta-serigrafia",
+      "category": "promocionales",
+      "price": 32000,
+      "detail": "Algodón 180 g",
+      "description": "Algodón 180 g · precio base por unidad, sin IVA.",
+      "image_url": "/img/textil.jpg",
+      "tags": [
+        "camiseta",
+        "serigrafia",
+        "algodon"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 22,
+      "images": [
+        "/img/textil.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Cuaderno corporativo",
+      "slug": "cuaderno-corporativo",
+      "category": "promocionales",
+      "price": 24000,
+      "detail": "Carta · tapa dura",
+      "description": "Carta · tapa dura · precio base por unidad, sin IVA.",
+      "image_url": "/img/textil.jpg",
+      "tags": [
+        "cuaderno",
+        "corporativo",
+        "nota"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 23,
+      "images": [
+        "/img/textil.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Sudadera bordada",
+      "slug": "sudadera-bordada",
+      "category": "promocionales",
+      "price": 68000,
+      "detail": "Algodón jersey 280 g",
+      "description": "Algodón jersey 280 g · precio base por unidad, sin IVA.",
+      "image_url": "/img/textil.jpg",
+      "tags": [
+        "sudadera",
+        "bordado",
+        "jersey"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 24,
+      "images": [
+        "/img/textil.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Caja impresa a medida",
+      "slug": "caja-impresa-a-medida",
+      "category": "empaques",
+      "price": 48000,
+      "detail": "Cartulina 350 g · suaje",
+      "description": "Cartulina 350 g · suaje · precio base por unidad, sin IVA.",
+      "image_url": "/img/empaques.jpg",
+      "tags": [
+        "caja",
+        "impresa",
+        "suaje",
+        "cartulina"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 25,
+      "images": [
+        "/img/empaques.jpg",
+        "/img/papeleria.jpg",
+        "/img/taller.jpg"
+      ]
+    },
+    {
+      "name": "Etiquetas adhesivas",
+      "slug": "etiquetas-adhesivas",
+      "category": "empaques",
+      "price": 12000,
+      "detail": "Couché adhesivo",
+      "description": "Couché adhesivo · precio base por unidad, sin IVA.",
+      "image_url": "/img/empaques.jpg",
+      "tags": [
+        "etiquetas",
+        "adhesivas"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 26,
+      "images": [
+        "/img/empaques.jpg",
+        "/img/papeleria.jpg",
+        "/img/taller.jpg"
+      ]
+    },
+    {
+      "name": "Papel tissue",
+      "slug": "papel-tissue",
+      "category": "empaques",
+      "price": 22000,
+      "detail": "Tissue 18 g · gofrado",
+      "description": "Tissue 18 g · gofrado · precio base por unidad, sin IVA.",
+      "image_url": "/img/empaques.jpg",
+      "tags": [
+        "papel",
+        "tissue",
+        "gofrado"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 27,
+      "images": [
+        "/img/empaques.jpg",
+        "/img/papeleria.jpg",
+        "/img/taller.jpg"
+      ]
+    },
+    {
+      "name": "Bolsa de papel",
+      "slug": "bolsa-de-papel",
+      "category": "empaques",
+      "price": 26000,
+      "detail": "Kraft 120 g · impresión",
+      "description": "Kraft 120 g · impresión · precio base por unidad, sin IVA.",
+      "image_url": "/img/empaques.jpg",
+      "tags": [
+        "bolsa",
+        "papel",
+        "kraft"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 28,
+      "images": [
+        "/img/empaques.jpg",
+        "/img/papeleria.jpg",
+        "/img/taller.jpg"
+      ]
+    },
+    {
+      "name": "Señalización en acrílico",
+      "slug": "senalizacion-en-acrilico",
+      "category": "corporativo",
+      "price": 128000,
+      "detail": "Acrílico 8 mm · luz LED",
+      "description": "Acrílico 8 mm · luz LED · precio base por unidad, sin IVA.",
+      "image_url": "/img/acrilico.jpg",
+      "tags": [
+        "senalizacion",
+        "acrilico",
+        "led"
+      ],
+      "featured": true,
+      "active": true,
+      "sort_order": 29,
+      "images": [
+        "/img/acrilico.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Vinilo para vidrios",
+      "slug": "vinilo-para-vidrios",
+      "category": "corporativo",
+      "price": 46000,
+      "detail": "Vinilo esmerilado o color",
+      "description": "Vinilo esmerilado o color · precio base por unidad, sin IVA.",
+      "image_url": "/img/acrilico.jpg",
+      "tags": [
+        "vinilo",
+        "vidrios",
+        "esmerilado"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 30,
+      "images": [
+        "/img/acrilico.jpg",
+        "/img/papeleria.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Papelería corporativa completa",
+      "slug": "papeleria-corporativa-completa",
+      "category": "corporativo",
+      "price": 95000,
+      "detail": "Tarjetas + membretado + sobres",
+      "description": "Tarjetas + membretado + sobres · precio base por unidad, sin IVA.",
+      "image_url": "/img/papeleria.jpg",
+      "tags": [
+        "papeleria",
+        "corporativa",
+        "completa"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 31,
+      "images": [
+        "/img/papeleria.jpg",
+        "/img/acrilico.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    },
+    {
+      "name": "Manual de marca",
+      "slug": "manual-de-marca",
+      "category": "corporativo",
+      "price": 180000,
+      "detail": "40 páginas · encuadernación",
+      "description": "40 páginas · encuadernación · precio base por unidad, sin IVA.",
+      "image_url": "/img/papeleria.jpg",
+      "tags": [
+        "manual",
+        "de",
+        "marca",
+        "libro"
+      ],
+      "featured": false,
+      "active": true,
+      "sort_order": 32,
+      "images": [
+        "/img/papeleria.jpg",
+        "/img/acrilico.jpg",
+        "/img/hero-taller.jpg"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "slug": "offset",
+      "index_label": "01 — OFFSET Y DIGITAL",
+      "title": "Impresión offset y digital",
+      "summary": "Material editorial y papelería en offset de 4/4 colores con control por perfil ICC. Para tirajes cortos, digital de tinta con el mismo detalle y sin costos de plancha.",
+      "body": "Tiraje ideal · Tiempo de entrega",
+      "chips": [
+        "Tarjetas de presentación, con barniz selectivo y foil",
+        "Brochures, catálogos, revistas y libros",
+        "Papel membretado, sobres y carpetas",
+        "Cuadernos, agendas y block de notas"
+      ],
+      "image_url": "/img/taller.jpg",
+      "active": true,
+      "sort_order": 1,
+      "checklist": [
+        "Tarjetas de presentación, con barniz selectivo y foil",
+        "Brochures, catálogos, revistas y libros",
+        "Papel membretado, sobres y carpetas",
+        "Cuadernos, agendas y block de notas",
+        "Diplomas, certificados y credenciales",
+        "Impresión con datos variables y numeración"
+      ],
+      "meta": [
+        {
+          "value": "500+",
+          "label": "Tiraje ideal"
+        },
+        {
+          "value": "24-48 h",
+          "label": "Tiempo de entrega"
+        },
+        {
+          "value": "A6 a 60x80",
+          "label": "Formatos"
+        }
+      ]
+    },
+    {
+      "slug": "gran-formato",
+      "index_label": "02 — GRAN FORMATO Y ROTULACIÓN",
+      "title": "Gran formato y rotulación",
+      "summary": "Plotter de 3,2 metros para lonas, vinilos cast, sustrativos y adhesivos. Rotulación de vehículos, fachadas y vidriería, con instalación en sitio.",
+      "body": "Ancho máximo · Tiempo de entrega",
+      "chips": [
+        "Lonas, banners y mesh para fachadas",
+        "Rotulación integral de vehículos y flota",
+        "Fondo de vinilo para vidrierías y offices",
+        "Plotter de adhesivos, calcomanías y señalética"
+      ],
+      "image_url": "/img/gran-formato.jpg",
+      "active": true,
+      "sort_order": 2,
+      "checklist": [
+        "Lonas, banners y mesh para fachadas",
+        "Rotulación integral de vehículos y flota",
+        "Fondo de vinilo para vidrierías y offices",
+        "Plotter de adhesivos, calcomanías y señalética",
+        "Piso vinílico y señalización de piso",
+        "Instalación y retiro en sitio"
+      ],
+      "meta": [
+        {
+          "value": "3,2 m",
+          "label": "Ancho máximo"
+        },
+        {
+          "value": "3-5 días",
+          "label": "Tiempo de entrega"
+        },
+        {
+          "value": "Cast / Tubular",
+          "label": "Acabado típico"
+        }
+      ]
+    },
+    {
+      "slug": "pop",
+      "index_label": "03 — POP Y DISPLAYS",
+      "title": "POP y displays",
+      "summary": "Material de punto de venta para retail, ferias y eventos: roll ups, banners tipo araña, portapendones y cajas de luz ultradelgadas, listos para montar sin herramientas.",
+      "body": "Sin herramientas · Peso aproximado",
+      "chips": [
+        "Roll ups de 80 x 200 cm en aluminio",
+        "Banners tipo araña con base cruzada o inflable",
+        "Portapendones, avisos de pie y totems",
+        "Cajas de luz LED ultradelgadas"
+      ],
+      "image_url": "/img/pop-displays.jpg",
+      "active": true,
+      "sort_order": 3,
+      "checklist": [
+        "Roll ups de 80 x 200 cm en aluminio",
+        "Banners tipo araña con base cruzada o inflable",
+        "Portapendones, avisos de pie y totems",
+        "Cajas de luz LED ultradelgadas",
+        "Displays de mostrador y exhibidores",
+        "Escenografía y Displays de piso"
+      ],
+      "meta": [
+        {
+          "value": "Montaje",
+          "label": "Sin herramientas"
+        },
+        {
+          "value": "3-6 kg",
+          "label": "Peso aproximado"
+        },
+        {
+          "value": "Reutilizable",
+          "label": "Cuántas veces"
+        }
+      ]
+    },
+    {
+      "slug": "promocionales",
+      "index_label": "04 — PROMOCIONALES Y TEXTILES",
+      "title": "Promocionales y textiles",
+      "summary": "Regalos corporativos con aplicación de marca: serigrafía, sublimación y bordado, con control de color sobre el lote para que todas las piezas salgan iguales.",
+      "body": "Tiraje mínimo · Tiempo de entrega",
+      "chips": [
+        "Esferos, marcadores y plumones corporativos",
+        "Agendas, cuadernos y portapapeles",
+        "Gorras bordadas y camisetas estampadas",
+        "Mugs, vasos y recipientes térmicos"
+      ],
+      "image_url": "/img/textil.jpg",
+      "active": true,
+      "sort_order": 4,
+      "checklist": [
+        "Esferos, marcadores y plumones corporativos",
+        "Agendas, cuadernos y portapapeles",
+        "Gorras bordadas y camisetas estampadas",
+        "Mugs, vasos y recipientes térmicos",
+        "Bolsos, morrales y kits de bienvenida",
+        "Parasoles, lanyards y artículos de oficina"
+      ],
+      "meta": [
+        {
+          "value": "50 uds",
+          "label": "Tiraje mínimo"
+        },
+        {
+          "value": "5-8 días",
+          "label": "Tiempo de entrega"
+        },
+        {
+          "value": "3 técnicas",
+          "label": "Serigrafía, sublimación, bordado"
+        }
+      ]
+    },
+    {
+      "slug": "empaques",
+      "index_label": "05 — EMPAQUES Y CAJAS",
+      "title": "Empaques y cajas",
+      "summary": "Empaque que sostiene el producto y sostiene la marca: cajas impresas a medida, etiquetas en bobina y papel tissue con marca de agua del cliente.",
+      "body": "Cartulina, kraft, corrugado · Acabados premium",
+      "chips": [
+        "Cajas impresas a medida, con suaje y ventanilla",
+        "Etiquetas adhesivas en bobina o en hoja",
+        "Papel tissue y envoltorios de marca",
+        "Cajas tipo mailer y packaging de ecommerce"
+      ],
+      "image_url": "/img/empaques.jpg",
+      "active": true,
+      "sort_order": 5,
+      "checklist": [
+        "Cajas impresas a medida, con suaje y ventanilla",
+        "Etiquetas adhesivas en bobina o en hoja",
+        "Papel tissue y envoltorios de marca",
+        "Cajas tipo mailer y packaging de ecommerce",
+        "Empaque para alimentos y bebidas",
+        "Kits de despensa y regalo corporativo"
+      ],
+      "meta": [
+        {
+          "value": "4 materiales",
+          "label": "Cartulina, kraft, corrugado"
+        },
+        {
+          "value": "Foil + laminado",
+          "label": "Acabados premium"
+        },
+        {
+          "value": "Incluido",
+          "label": "Diseño de la caja"
+        }
+      ]
+    },
+    {
+      "slug": "corporativo",
+      "index_label": "06 — IMAGEN CORPORATIVA Y SEÑALIZACIÓN",
+      "title": "Imagen corporativa y señalización",
+      "summary": "Ordenamos la presencia física de tu empresa: logo, manual de marca, papelería, señalización interior y exterior, y sitios web coherentes con todo lo demás.",
+      "body": "Entregables · Previsualización",
+      "chips": [
+        "Diseño de logo y manual de marca",
+        "Papelería institucional completa",
+        "Señalización en acrílico, metal y vinil",
+        "Placas y plaques para recepción"
+      ],
+      "image_url": "/img/acrilico.jpg",
+      "active": true,
+      "sort_order": 6,
+      "checklist": [
+        "Diseño de logo y manual de marca",
+        "Papelería institucional completa",
+        "Señalización en acrílico, metal y vinil",
+        "Placas y plaques para recepción",
+        "Rotulación de oficinas y sucursales",
+        "Sitios web y landing pages"
+      ],
+      "meta": [
+        {
+          "value": "Digital + físico",
+          "label": "Entregables"
+        },
+        {
+          "value": "Mockups",
+          "label": "Previsualización"
+        },
+        {
+          "value": "10-15 días",
+          "label": "Tiempo de entrega"
+        }
+      ]
+    }
+  ],
+  "brand": {
+    "nombre": "Básico",
+    "nombreCorto": "Básico",
+    "claim": "Todo lo que tu marca necesita, impreso con precisión de taller.",
+    "telefono": "+57 322 747 1109",
+    "telefonoHref": "+573227471109",
+    "whatsapp": "573227471109",
+    "whatsappTexto": "322 747 1109",
+    "email": "basicoagenciama@gmail.com",
+    "direccion": "Mosquera, Cundinamarca",
+    "direccionCorta": "Bogotá y Sabana",
+    "horario": "Lunes a viernes, 8:00 a 18:00 · Sábados, 9:00 a 13:00",
+    "instagram": "https://instagram.com/ba_basico",
+    "facebook": "https://facebook.com/basico",
+    "whatsappMensaje": "Hola Básico Agencia Gráfica, quiero cotizar un trabajo de impresión.",
+    "anio": "2026"
+  },
+  "categoryLabels": {
+    "impresion": "Impresión",
+    "gran-formato": "Gran formato",
+    "pop": "POP y displays",
+    "promocionales": "Promocionales",
+    "empaques": "Empaques",
+    "corporativo": "Marca y corporativo"
+  },
+  "marqueeItems": [
+    "Tarjetas de presentación",
+    "Brochures y catálogos",
+    "Gran formato",
+    "Roll ups",
+    "POP y displays",
+    "Señalización en acrílico",
+    "Empaques a medida",
+    "Serigrafía y sublimación",
+    "Esferos y promocionales",
+    "Rotulación vehicular",
+    "Papelería corporativa",
+    "Cajas impresas"
+  ]
+}

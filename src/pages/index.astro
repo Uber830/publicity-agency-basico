@@ -1,0 +1,183 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { getProducts, getServices } from "../lib/data";
+import { marqueeItems } from "../data/seed";
+
+const [products, services] = await Promise.all([getProducts(true), getServices()]);
+---
+
+<Base
+  title="Agencia de impresión en Bogotá y Sabana"
+  description="Impresión, gran formato, POP, promocionales, empaques e imagen corporativa desde Mosquera, Cundinamarca. Cotiza en línea y recibe tu pedido en 48 horas."
+  current="index"
+>
+  <section class="hero">
+    <div class="cmyk-dots"></div>
+    <div class="hero__glow"></div>
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Agencia de impresión · Bogotá y Sabana</span>
+        <h1 class="display">
+          Todo lo que tu marca necesita, <em>impreso</em> con precisión de taller.
+        </h1>
+        <p class="lead">
+          Medios impresos, gran formato, POP, promocionales e imagen corporativa para
+          marcas de Bogotá y toda la Sabana. Cotiza en línea y recibe tu pedido en 48
+          horas, con control de color y calidad en cada tirada.
+        </p>
+        <div class="btn-row hero__ctas">
+          <a class="btn btn--lg" href="/catalogo">Ver catálogo y precios</a>
+          <a class="btn btn--lg btn--ghost" href="/contacto#cotizador">Cotizar en línea</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat"><b data-count="4">4</b><span>Años de trayectoria</span></div>
+          <div class="hero__stat"><b data-count="600" data-suffix="+">600+</b><span>Pedidos entregados</span></div>
+          <div class="hero__stat"><b data-count="48" data-suffix=" h">48 h</b><span>Entrega estándar</span></div>
+        </div>
+      </div>
+      <div class="hero__media reveal">
+        <img src="/img/hero-taller.jpg" alt="Máquina offset imprimiendo en el taller" />
+        <span class="hero__note">Entrega en 48 h</span>
+        <div class="hero__spec">
+          <b>Offset 4/4 + barniz selectivo</b>
+          <span>Control de color con perfil ICC · entrega en 48 h</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        {marqueeItems.map((item) => <span class="marquee__item">{item}</span>)}
+      </div>
+      <div class="marquee__group">
+        {marqueeItems.map((item) => <span class="marquee__item">{item}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--paper" id="servicios">
+    <div class="container">
+      <div class="sec-head sec-head--split reveal">
+        <div>
+          <span class="eyebrow">Qué hacemos</span>
+          <h2 class="display display--sm" style="margin-top:16px">Seis frentes, un solo proveedor</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="text-muted">
+            Desde una tarjeta de presentación hasta la señalización de un local
+            comercial. Un mismo equipo se encarga del diseño, la producción y la
+            instalación.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid--auto-lg">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="cmyk-dots"></div>
+    <div class="container split">
+      <div class="figure reveal">
+        <img src="/img/rotulacion.jpg" alt="Vehículo con rotulación de vinilo" loading="lazy" />
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Por qué nosotros</span>
+        <h2 class="display display--sm" style="margin:16px 0 18px">Un equipo pequeño que responde rápido</h2>
+        <p class="lead">
+          Somos una agencia de Mosquera, Cundinamarca, y atendemos Bogotá y toda la
+          Sabana. Trabajamos con pocos pedidos a la vez para que cada pieza salga
+          como se pidió y en la fecha que prometimos.
+        </p>
+        <ul class="check-list">
+          <li>Hablas directo con quien diseña y cotiza, sin cadenas de correo</li>
+          <li>Previsualización y prueba de color antes de cada tirada</li>
+          <li>Tiempos cerrados por escrito y entregas en la fecha prometida</li>
+          <li>Cobertura en Bogotá y toda la Sabana, con envío a todo el país</li>
+          <li>Diseño, producción, instalación y despacho en un solo pedido</li>
+        </ul>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn" href="/nosotros#proceso">Conoce el proceso</a>
+          <a class="btn btn--ghost" href="/servicios">Ver todos los servicios</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white section--join-bottom">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 class="display display--sm" style="margin-top:16px">Cinco pasos, cero sorpresas</h2>
+        <p class="lead">
+          Cada proyecto sigue el mismo circuito, así siempre sabes en qué etapa
+          está y qué falta para entregar.
+        </p>
+      </div>
+      <ol class="steps reveal">
+        <li class="step"><span class="step__n">01</span><h3>Brief y cotización</h3><p>Nos cuentas el objetivo, la cantidad y el plazo. Recibes precio por unidad y fecha de entrega el mismo día.</p></li>
+        <li class="step"><span class="step__n">02</span><h3>Diseño y previsualización</h3><p>Adaptamos tu pieza al formato y al soporte. Verás mockups y prueba de color antes de producir.</p></li>
+        <li class="step"><span class="step__n">03</span><h3>Aprobación y archivos</h3><p>Apruebas la prueba física o digital. Nos entregas los archivos finales en alta resolución.</p></li>
+        <li class="step"><span class="step__n">04</span><h3>Producción y calidad</h3><p>Imprimimos en el equipo adecuado para el tiraje y revisamos la primera hoja contra tu aprobación.</p></li>
+        <li class="step"><span class="step__n">05</span><h3>Entrega e instalación</h3><p>Entregamos en tu dirección o instalamos en el punto de venta, con el material sobrante listo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--paper section--join-top">
+    <div class="container">
+      <div class="sec-head sec-head--split reveal">
+        <div>
+          <span class="eyebrow">Catálogo</span>
+          <h2 class="display display--sm" style="margin-top:16px">Lo más pedido</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="text-muted">
+            Precios base por unidad. El valor final depende del tiraje, el acabado y
+            la instalación.
+          </p>
+          <a class="btn btn--sm btn--ghost" style="margin-top:14px" href="/catalogo">Ver catálogo completo</a>
+        </div>
+      </div>
+      <div class="grid grid--auto-lg">
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--ink">
+    <div class="cmyk-dots"></div>
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Papeles y acabados</span>
+        <h2 class="display display--sm" style="margin-top:16px">El detalle que hace la diferencia</h2>
+        <p class="lead">
+          Un buen diseño con un mal soporte se ve barato. Por eso te asesoramos en
+          gramaje, laminado y terminaciones para que la pieza se sienta como debe.
+        </p>
+      </div>
+      <div class="equipment reveal">
+        <div><b>Offset 60 – 350 g</b><span>Bond, couché estucado, reciclado, algodón y sintéticos.</span></div>
+        <div><b>Barniz selectivo</b><span>Contraste satinado sobre fondos de color para dar profundidad.</span></div>
+        <div><b>Laminado mate o brillo</b><span>Protege la pieza, realza los colores y resiste el uso diario.</span></div>
+        <div><b>Foil dorado y plata</b><span>Estampado en caliente para logos y detalles de lujo.</span></div>
+        <div><b>Troquel y suaje</b><span>Formas personalizadas, tiradores, ventanas y doble pared.</span></div>
+        <div><b>Tapa dura y encuadernación</b><span>Espiral, cosido, bloque blando y wire-o para catálogos.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Empecemos"
+    title="Cuéntanos qué vas a imprimir y te cotizamos en menos de 24 horas"
+    lead="Sin registro, sin llamadas antes de tiempo. El cotizador en línea te pide lo justo para darte precio y fecha."
+    primary={{ href: "/contacto#cotizador", label: "Cotizar en línea" }}
+    secondary={{ href: "/catalogo", label: "Ver catálogo" }}
+  />
+</Base>

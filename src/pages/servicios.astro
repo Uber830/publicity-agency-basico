@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import ServiceBlock from "../components/ServiceBlock.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { getServices } from "../lib/data";
+
+const services = await getServices();
+---
+
+<Base
+  title="Servicios"
+  description="Seis líneas de trabajo: offset y digital, gran formato, POP, promocionales, empaques e imagen corporativa para Bogotá y la Sabana."
+  current="servicios"
+>
+  <PageHero
+    breadcrumb="Servicios"
+    eyebrow="Catálogo de servicios"
+    title="Todo lo que se puede imprimir, lo hacemos nosotros"
+    lead="Seis líneas de trabajo, un solo responsable y atención directa. Elige la línea que necesitas y mira qué incluye, cuánto demora y desde qué cantidad."
+  >
+    <div class="btn-row" style="margin-top:28px">
+      <a class="btn" href="/catalogo">Ver catálogo con precios</a>
+      <a class="btn btn--ghost" href="/contacto#cotizador">Cotizar un trabajo</a>
+    </div>
+  </PageHero>
+
+  <section class="section section--chips section--white">
+    <div class="container">
+      <div class="chip-row reveal">
+        {
+          services.map((service) => (
+            <a class="chip" href={"#" + service.slug}>
+              {service.index_label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper section--join-top">
+    <div class="container">
+      <h2 class="sr-only">Detalle de cada línea de servicio</h2>
+      {
+        services.map((service, i) => (
+          <ServiceBlock service={service} reverse={i % 2 === 1} />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Qué técnica uso</span>
+        <h2 class="display display--sm" style="margin-top:16px">Cada trabajo pide una técnica distinta</h2>
+        <p class="lead">
+          Si no sabes cuál necesitas, te lo decimos en la cotización. Acá está la
+          referencia rápida.
+        </p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <caption class="sr-only">Técnicas de impresión, tiraje ideal, tiempo y acabado</caption>
+          <thead><tr><th>Técnica</th><th>Ideal para</th><th>Tiraje</th><th>Tiempo</th><th>Acabado típico</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Offset 4/4</strong></td><td>Piezas de tiraje alto con color estable</td><td>500+</td><td>24-48 h</td><td>Barniz, foil, troquel</td></tr>
+            <tr><td><strong>Digital</strong></td><td>Tirajes cortos y datos variables</td><td>1-499</td><td>24 h</td><td>Laminado, barniz UV</td></tr>
+            <tr><td><strong>Gran formato</strong></td><td>Lonas, vinilos, tela y rotulación</td><td>1+</td><td>3-5 días</td><td>Laminado, instalación</td></tr>
+            <tr><td><strong>Sublimación</strong></td><td>Textil y objetos personalizados</td><td>1+</td><td>3-5 días</td><td>Termosensible, sin costuras</td></tr>
+            <tr><td><strong>Serigrafía</strong></td><td>Textil y piezas de gran tiraje</td><td>50+</td><td>5-8 días</td><td>Tinta plastisol o agua</td></tr>
+            <tr><td><strong>Relieve 3D</strong></td><td>Regalos y premios corporativos</td><td>1+</td><td>7 días</td><td>Relieve en frío</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Empecemos"
+    title="¿No sabes qué técnica necesitas? Nosotros sí"
+    lead="Cuéntanos la idea y te decimos qué soporte, qué técnica y cuánto cuesta."
+    primary={{ href: "/contacto#cotizador", label: "Cotizar en línea" }}
+    secondary={{ href: "/catalogo", label: "Ver catálogo" }}
+  />
+</Base>

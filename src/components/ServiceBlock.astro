@@ -1,0 +1,39 @@
+---
+import type { Service } from "../lib/data";
+
+interface Props {
+  service: Service;
+  reverse?: boolean;
+}
+
+const { service, reverse = false } = Astro.props;
+---
+
+<article class:list={["service-block", reverse && "is-reverse"]} id={service.slug}>
+  <div class="service-block__grid">
+    <div class="service-block__media reveal">
+      <img src={service.image_url} alt={service.title} loading="lazy" />
+    </div>
+    <div class="reveal">
+      <span class="service-block__index">{service.index_label}</span>
+      <h3>{service.title}</h3>
+      <p class="lead">{service.summary}</p>
+      <ul class="check-list">
+        {service.checklist.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="service-block__meta">
+        {
+          service.meta.map((m) => (
+            <div>
+              <b>{m.value}</b>
+              <span>{m.label}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="btn-row" style="margin-top:26px">
+        <a class="btn btn--sm" href={"/catalogo#" + service.slug}>Ver productos</a>
+      </div>
+    </div>
+  </div>
+</article>

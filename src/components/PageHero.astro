@@ -1,0 +1,21 @@
+---
+interface Props {
+  breadcrumb: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+}
+
+const { breadcrumb, eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="cmyk-dots"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Inicio</a> / {breadcrumb}</div>
+    <span class="eyebrow" style="margin-top:18px">{eyebrow}</span>
+    <h1 class="display">{title}</h1>
+    <p class="lead">{lead}</p>
+    <slot />
+  </div>
+</section>

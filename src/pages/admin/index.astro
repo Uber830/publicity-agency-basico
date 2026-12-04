@@ -1,0 +1,262 @@
+---
+import "../../styles/basico.css";
+import "../../styles/fonts.css";
+import "../../styles/tailwind.css";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel de administración | Básico</title>
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body>
+    <!-- ============ ACCESO ============ -->
+    <div class="adm-login" id="adm-login">
+      <form class="adm-login__card" id="adm-login-form">
+        <div class="logo" style="justify-content:center;margin-bottom:18px">
+          <img class="logo__mark" src="/img/logo-basico.svg" alt="Básico" width="46" height="46" />
+          <span class="logo__text">
+            <span class="logo__name">Básico</span>
+            <span class="logo__sub">Panel de administración</span>
+          </span>
+        </div>
+        <h1>Acceso restringido</h1>
+        <p>Entra con tu cuenta de administración para gestionar los recursos del sitio.</p>
+        <div class="adm-field">
+          <label for="adm-email">Correo</label>
+          <input id="adm-email" type="email" autocomplete="username" placeholder="admin@basico.co" required />
+        </div>
+        <div class="adm-field">
+          <label for="adm-password">Contraseña</label>
+          <input id="adm-password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required />
+        </div>
+        <button class="adm-btn adm-btn--accent" type="submit" style="width:100%">Entrar al panel</button>
+        <div class="adm-login__hint" id="adm-login-error"></div>
+      </form>
+    </div>
+
+    <!-- ============ PANEL ============ -->
+    <div class="adm-shell" id="adm-app" hidden>
+      <aside class="adm-side">
+        <div class="adm-brand">
+          <div class="logo logo--light">
+            <img class="logo__mark" src="/img/logo-basico-light.svg" alt="Básico" width="40" height="40" />
+            <span class="logo__text">
+              <span class="logo__name">Básico</span>
+              <span class="logo__sub">Administración</span>
+            </span>
+          </div>
+          <span class="adm-tag">Panel de control</span>
+        </div>
+
+        <nav class="adm-nav" id="adm-nav">
+          <span class="adm-nav__label">Gestión</span>
+          <a href="#panel" data-view="panel" class="is-active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Resumen
+          </a>
+          <a href="#productos" data-view="productos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+            Productos <span class="adm-nav__count" data-count-productos>0</span>
+          </a>
+          <a href="#servicios" data-view="servicios">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><path d="M9 4v6M15 14v6"/></svg>
+            Servicios <span class="adm-nav__count" data-count-servicios>0</span>
+          </a>
+          <a href="#cotizaciones" data-view="cotizaciones">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+            Cotizaciones <span class="adm-nav__count" data-count-cotizaciones>0</span>
+          </a>
+          <a href="#medios" data-view="medios">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+            Imágenes <span class="adm-nav__count" data-count-medios>0</span>
+          </a>
+          <span class="adm-nav__label">Configuración</span>
+          <a href="#ajustes" data-view="ajustes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 .3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>
+            Ajustes
+          </a>
+        </nav>
+
+        <div class="adm-side__foot">
+          <a href="/" target="_blank">Ver el sitio publicado →</a>
+          <span id="adm-fuente">Fuente de datos: —</span>
+          <button class="adm-btn adm-btn--ghost adm-btn--sm" type="button" id="adm-salir">Cerrar sesión</button>
+        </div>
+      </aside>
+
+      <main class="adm-main">
+        <div class="adm-top">
+          <div>
+            <h1 id="adm-title">Resumen</h1>
+            <p id="adm-subtitle">Estado general de los recursos del sitio.</p>
+          </div>
+          <div class="adm-top__actions">
+            <span class="adm-save-state" id="adm-state"><i></i><span>Todo guardado</span></span>
+            <button class="adm-btn adm-btn--ghost" type="button" id="adm-recargar">Recargar datos</button>
+          </div>
+        </div>
+
+        <!-- VISTA RESUMEN -->
+        <section class="adm-view" data-view-panel>
+          <div class="adm-kpis">
+            <div class="adm-kpi"><b data-kpi-productos>0</b><span>Productos</span><small>en el catálogo</small></div>
+            <div class="adm-kpi"><b data-kpi-servicios>0</b><span>Servicios</span><small>líneas de negocio</small></div>
+            <div class="adm-kpi"><b data-kpi-cotizaciones>0</b><span>Cotizaciones</span><small>solicitudes recibidas</small></div>
+            <div class="adm-kpi"><b data-kpi-pendientes>0</b><span>Sin publicar</span><small>productos pausados</small></div>
+          </div>
+          <div class="adm-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div>Todo lo que guardes aquí se escribe en <strong>Supabase</strong> y se refleja de inmediato en la web pública: catálogo, servicios, datos de contacto e imágenes.</div>
+          </div>
+          <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+            <div class="adm-card">
+              <h2 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:6px">Acciones rápidas</h2>
+              <p class="adm-mono" style="margin-bottom:14px">Atajos para lo que más se edita</p>
+              <div class="adm-list">
+                <div class="adm-list__row"><div><h3>Nuevo producto</h3><p>Alta en el catálogo con precio y categoría</p></div><div class="adm-actions"><button class="adm-btn adm-btn--sm" type="button" data-ir="productos" data-nuevo="1">Crear</button></div></div>
+                <div class="adm-list__row"><div><h3>Editar datos de contacto</h3><p>Teléfono, WhatsApp, correo y redes</p></div><div class="adm-actions"><button class="adm-btn adm-btn--sm" type="button" data-ir="ajustes">Abrir</button></div></div>
+                <div class="adm-list__row"><div><h3>Subir imágenes</h3><p>Material gráfico al bucket de Supabase</p></div><div class="adm-actions"><button class="adm-btn adm-btn--sm" type="button" data-ir="medios">Abrir</button></div></div>
+                <div class="adm-list__row"><div><h3>Revisar cotizaciones</h3><p>Solicitudes que llegan desde el cotizador</p></div><div class="adm-actions"><button class="adm-btn adm-btn--sm" type="button" data-ir="cotizaciones">Abrir</button></div></div>
+              </div>
+            </div>
+            <div class="adm-card">
+              <h2 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:6px">Últimas cotizaciones</h2>
+              <p class="adm-mono" style="margin-bottom:14px">Solicitudes recientes</p>
+              <div class="adm-list" id="adm-ultimas"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA PRODUCTOS -->
+        <section class="adm-view" data-view-productos hidden>
+          <div class="adm-card--pad">
+            <div class="adm-toolbar">
+              <div class="adm-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="adm-buscar-producto" placeholder="Buscar producto" />
+              </div>
+              <select class="adm-select" id="adm-filtro-categoria" aria-label="Filtrar por categoría"></select>
+              <span class="adm-spacer"></span>
+              <span class="adm-mono" id="adm-conteo-productos"></span>
+              <button class="adm-btn adm-btn--accent" type="button" id="adm-nuevo-producto">Nuevo producto</button>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="adm-table">
+                <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="adm-tabla-productos"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA SERVICIOS -->
+        <section class="adm-view" data-view-servicios hidden>
+          <div class="adm-toolbar" style="margin-bottom:16px;border:1px solid #E2E8F0;border-radius:14px">
+            <span class="adm-mono">Líneas de negocio del sitio</span>
+            <span class="adm-spacer"></span>
+            <button class="adm-btn adm-btn--accent" type="button" id="adm-nuevo-servicio">Nuevo servicio</button>
+          </div>
+          <div class="adm-list" id="adm-lista-servicios"></div>
+        </section>
+
+        <!-- VISTA COTIZACIONES -->
+        <section class="adm-view" data-view-cotizaciones hidden>
+          <div class="adm-card--pad">
+            <div class="adm-toolbar">
+              <select class="adm-select" id="adm-filtro-estado" aria-label="Filtrar por estado">
+                <option value="">Todos los estados</option>
+                <option value="nueva">Nuevas</option>
+                <option value="en_proceso">En proceso</option>
+                <option value="cotizada">Cotizadas</option>
+                <option value="descartada">Descartadas</option>
+              </select>
+              <span class="adm-spacer"></span>
+              <span class="adm-mono" id="adm-conteo-cotizaciones"></span>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="adm-table">
+                <thead><tr><th>Referencia</th><th>Cliente</th><th>Trabajo</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="adm-tabla-cotizaciones"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA MEDIOS -->
+        <section class="adm-view" data-view-medios hidden>
+          <div class="adm-card" style="margin-bottom:16px">
+            <h2 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:6px">Subir imagen</h2>
+            <p class="adm-mono" style="margin-bottom:16px">Se guardan en el bucket "productos" de Supabase Storage</p>
+            <form id="adm-form-medio">
+              <div class="adm-field--row">
+                <div class="adm-field"><label for="adm-archivo">Archivo</label><input type="file" id="adm-archivo" accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml" required /></div>
+                <div class="adm-field"><label for="adm-medio-nombre">Nombre</label><input type="text" id="adm-medio-nombre" placeholder="tarjetas-presentacion" /></div>
+              </div>
+              <div class="adm-field"><label for="adm-medio-alt">Texto alternativo</label><input type="text" id="adm-medio-alt" placeholder="Tarjetas de presentación sobre fondo claro" /></div>
+              <button class="adm-btn adm-btn--accent" type="submit">Subir imagen</button>
+            </form>
+          </div>
+          <div class="adm-card">
+            <h2 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:6px">Biblioteca</h2>
+            <p class="adm-mono" style="margin-bottom:16px">Archivos disponibles para usar en el catálogo</p>
+            <div id="adm-lista-medios" class="adm-list"></div>
+          </div>
+        </section>
+
+        <!-- VISTA AJUSTES -->
+        <section class="adm-view" data-view-ajustes hidden>
+          <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+            <div class="adm-card">
+              <h2 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:14px">Datos de la empresa</h2>
+              <div class="adm-field"><label for="a-nombre">Nombre de la marca</label><input type="text" id="a-nombre" data-ajuste="nombre" /></div>
+              <div class="adm-field"><label for="a-claim">Frase o claim</label><input type="text" id="a-claim" data-ajuste="claim" /></div>
+              <div class="adm-field--row">
+                <div class="adm-field"><label for="a-telefono">Teléfono</label><input type="text" id="a-telefono" data-ajuste="telefono" /></div>
+                <div class="adm-field"><label for="a-telefonoHref">Teléfono (enlace)</label><input type="text" id="a-telefonoHref" data-ajuste="telefonoHref" /></div>
+              </div>
+              <div class="adm-field--row">
+                <div class="adm-field"><label for="a-whatsapp">WhatsApp (con prefijo)</label><input type="text" id="a-whatsapp" data-ajuste="whatsapp" /></div>
+                <div class="adm-field"><label for="a-whatsappTexto">WhatsApp visible</label><input type="text" id="a-whatsappTexto" data-ajuste="whatsappTexto" /></div>
+              </div>
+              <div class="adm-field"><label for="a-email">Correo</label><input type="email" id="a-email" data-ajuste="email" /></div>
+            </div>
+            <div class="adm-card">
+              <h2 style="font-family:var(--font-display);font-size:1.05rem;margin-bottom:14px">Cobertura, redes y textos</h2>
+              <div class="adm-field"><label for="a-direccion">Dirección o cobertura</label><input type="text" id="a-direccion" data-ajuste="direccion" /></div>
+              <div class="adm-field"><label for="a-direccionCorta">Cobertura corta</label><input type="text" id="a-direccionCorta" data-ajuste="direccionCorta" /></div>
+              <div class="adm-field"><label for="a-horario">Horario</label><input type="text" id="a-horario" data-ajuste="horario" /></div>
+              <div class="adm-field"><label for="a-instagram">Instagram</label><input type="url" id="a-instagram" data-ajuste="instagram" /></div>
+              <div class="adm-field"><label for="a-facebook">Facebook</label><input type="url" id="a-facebook" data-ajuste="facebook" /></div>
+              <div class="adm-field"><label for="a-whatsappMensaje">Mensaje de WhatsApp</label><input type="text" id="a-whatsappMensaje" data-ajuste="whatsappMensaje" /></div>
+              <button class="adm-btn adm-btn--accent" type="button" id="adm-guardar-marca">Guardar cambios</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============ MODAL ============ -->
+    <div class="adm-modal" id="adm-modal">
+      <div class="adm-modal__veil" data-cerrar-modal></div>
+      <div class="adm-modal__panel">
+        <div class="adm-modal__head">
+          <h2 id="adm-modal-titulo">Editar</h2>
+          <button class="adm-iconbtn" type="button" data-cerrar-modal aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="adm-modal__body" id="adm-modal-body"></div>
+        <div class="adm-modal__foot">
+          <button class="adm-btn adm-btn--ghost" type="button" data-cerrar-modal>Cancelar</button>
+          <button class="adm-btn adm-btn--accent" type="button" id="adm-modal-guardar">Guardar cambios</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="adm-toast" id="adm-toast"></div>
+    <script src="../../scripts/admin.ts"></script>
+  </body>
+</html>

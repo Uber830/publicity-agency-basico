@@ -1,0 +1,26 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  primary: { href: string; label: string };
+  secondary: { href: string; label: string };
+}
+
+const { eyebrow, title, lead, primary, secondary } = Astro.props;
+---
+
+<section class="cta-band">
+  <div class="cmyk-dots"></div>
+  <div class="container cta-band__inner">
+    <div class="reveal">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="display display--sm" style="margin:16px 0 16px">{title}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="btn-row reveal">
+      <a class="btn btn--lg" href={primary.href}>{primary.label}</a>
+      <a class="btn btn--lg btn--ghost" href={secondary.href}>{secondary.label}</a>
+    </div>
+  </div>
+</section>

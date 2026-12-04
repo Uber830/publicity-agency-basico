@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Basico Agencia Grafica">
+  <title>Básico Agencia Gráfica</title>
+  <!-- barra vertical de marca -->
+  <rect x="17.2" y="12.7" width="12.5" height="80.6" fill="#E4002B"/>
+  <rect x="17.2" y="61.7" width="12.5" height="31.6" fill="#FFD400"/>
+  <!-- anillo rojo -->
+  <path d="M56 37 a25 25 0 1 0 0 50 a25 25 0 1 0 0 -50 Z M56 49 a13 13 0 1 0 0 26 a13 13 0 1 0 0 -26 Z" fill="#E4002B" fill-rule="evenodd"/>
+  <!-- sector azul inferior izquierdo -->
+  <path d="M56 87 A25 25 0 0 1 32.5 53.4 L43.8 57.6 A13 13 0 0 0 56 75 Z" fill="#2323D0"/>
+  <!-- cuña amarilla superior derecha -->
+  <path d="M56 62 L56 27 A35 35 0 0 1 91 62 Z" fill="#FFD400"/>
+  <!-- media luna negra -->
+  <path d="M31 8 L69 8 C60 27 40 27 31 8 Z" fill="#1A1A1A"/>
+  <!-- triángulo azul -->
+  <path d="M76.6 8.3 L96.9 5 L76.6 33.3 Z" fill="#2323D0"/>
+  <!-- retícula de construcción -->
+  <g stroke="#1A1A1A" stroke-width="1.1" fill="none" stroke-linecap="square">
+    <path d="M17.2 4 L17.2 95"/>
+    <path d="M29.7 4 L29.7 95"/>
+    <path d="M76.6 4 L76.6 95"/>
+    <path d="M86 4 L86 95"/>
+    <path d="M5 18.3 L96 18.3"/>
+    <path d="M5 33.3 L96 33.3"/>
+    <path d="M5 93.3 L96 93.3"/>
+    <path d="M8.75 72.7 L98.4 5"/>
+  </g>
+</svg>

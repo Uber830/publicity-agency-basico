@@ -1,0 +1,64 @@
+---
+import "../styles/basico.css";
+import "../styles/theme.css";
+import "../styles/fonts.css";
+import "../styles/tailwind.css";
+import SiteChrome from "../components/SiteChrome.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import CartDrawer from "../components/CartDrawer.astro";
+import { getBrand } from "../lib/data";
+import { normalizeBrand } from "../lib/brand";
+
+interface Props {
+  title: string;
+  description: string;
+  current: string;
+}
+
+const { title, description, current } = Astro.props;
+const brand = normalizeBrand(await getBrand());
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {brand.nombre} — Agencia de impresión</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title + " | " + brand.nombre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/img/og.png" />
+    <meta name="theme-color" content="#071324" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        try {
+          var guardado = localStorage.getItem("basico_tema");
+          var tema =
+            guardado === "oscuro"
+              ? "dark"
+              : guardado === "claro"
+                ? "light"
+                : window.matchMedia("(prefers-color-scheme: dark)").matches
+                  ? "dark"
+                  : "light";
+          document.documentElement.dataset.theme = tema;
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <SiteChrome brand={brand} current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter brand={brand} />
+    <CartDrawer />
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

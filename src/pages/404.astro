@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Página no encontrada"
+  description="La página que buscas no existe o cambió de dirección."
+  current="index"
+>
+  <section class="page-hero">
+    <div class="cmyk-dots"></div>
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Inicio</a> / 404</div>
+      <span class="eyebrow" style="margin-top:18px">Error 404</span>
+      <h1 class="display">Esta página no salió en la prensa</h1>
+      <p class="lead">
+        La dirección no existe o cambió. Vuelve al inicio o mira el catálogo con
+        precios.
+      </p>
+      <div class="btn-row" style="margin-top:28px">
+        <a class="btn" href="/">Ir al inicio</a>
+        <a class="btn btn--ghost" href="/catalogo">Ver catálogo</a>
+      </div>
+    </div>
+  </section>
+</Base>

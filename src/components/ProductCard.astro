@@ -1,0 +1,64 @@
+---
+import type { Product } from "../lib/data";
+import { categoryLabel, formatPrice } from "../lib/data";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const imagenes = (product.images?.length ? product.images : [product.image_url]).filter(
+  Boolean,
+);
+---
+
+<article
+  class="product reveal"
+  data-categoria={product.category}
+  data-nombre={product.name}
+  data-tags={product.tags.join(" ")}
+  data-precio={String(product.price)}
+>
+  <div class="product__media">
+    <img src={imagenes[0]} alt={product.name} loading="lazy" data-gallery-main />
+    <span class="product__tag">{categoryLabel(product.category)}</span>
+    {
+      imagenes.length > 1 && (
+        <span class="product__count">
+          +{imagenes.length - 1} {imagenes.length === 2 ? "foto" : "fotos"}
+        </span>
+      )
+    }
+  </div>
+  <div class="product__body">
+    {
+      imagenes.length > 1 && (
+        <div class="product__thumbs" data-gallery-thumbs>
+          {imagenes.map((url, i) => (
+            <img
+              class:list={["product__thumb", i === 0 && "is-active"]}
+              src={url}
+              alt={product.name + " — vista " + (i + 1)}
+              loading="lazy"
+              data-gallery-thumb={url}
+            />
+          ))}
+        </div>
+      )
+    }
+    <h3 class="product__name">{product.name}</h3>
+    <div class="chip-row"><span class="chip">{product.detail}</span></div>
+    <div class="product__foot">
+      <span class="product__price">desde <b>$ {formatPrice(product.price)}</b></span>
+      <button
+        class="btn btn--sm btn--ghost"
+        type="button"
+        data-add={product.id ?? product.slug}
+        data-name={product.name}
+        data-category={categoryLabel(product.category)}
+        data-detail={product.detail}
+        data-price={String(product.price)}
+        >Cotizar</button>
+    </div>
+  </div>
+</article>

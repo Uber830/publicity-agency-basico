@@ -1,0 +1,24 @@
+---
+import type { Service } from "../lib/data";
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<article class="card reveal">
+  <div class="card__media crop-marks">
+    <img src={service.image_url} alt={service.title} loading="lazy" />
+    <span class="product__tag">{service.index_label}</span>
+  </div>
+  <div class="card__body">
+    <h3 class="card__title">{service.title}</h3>
+    <p class="card__text">{service.summary}</p>
+    <div class="chip-row" style="margin-top:16px">
+      {service.chips.map((chip) => <span class="chip">{chip}</span>)}
+    </div>
+    <a class="card__link" href={"/servicios#" + service.slug}>Ver servicio</a>
+  </div>
+</article>

@@ -1,0 +1,3 @@
+/* Tailwind v4: solo utilidades. El diseño entregado manda en la capa base,
+   por eso no se incluye el preflight (rompería los resets del diseño). */
+@import "tailwindcss" layer(utilities);
