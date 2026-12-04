@@ -30,15 +30,32 @@ npm run preview           # sirve la compilación como lo hace Cloudflare
 El desarrollo usa **workerd**, el mismo runtime que ejecuta el Worker en
 producción: lo que ves en local es lo que se despliega.
 
+La secret key se puede pasar por `.env` (se incrusta al compilar) o por
+`.dev.vars` (binding de runtime, como en producción). El segundo camino es el
+que reproduce el despliegue:
+
+```bash
+echo "SUPABASE_SECRET_KEY=<tu secret key>" > .dev.vars
+npm run preview:cloudflare   # levanta el Worker con ese binding
+```
+
+`.dev.vars` está en `.gitignore`: nunca se versiona.
+
 Variables de entorno:
 
-| Variable                          | Para qué sirve                               |
-| --------------------------------- | -------------------------------------------- |
-| `PUBLIC_SUPABASE_URL`             | URL del proyecto (llega al navegador)        |
-| `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave publicable (llega al navegador)        |
-| `SUPABASE_SECRET_KEY`             | Secret key: solo la usa el servidor          |
-| `PUBLIC_SITE_URL`                 | URL pública del sitio                        |
-| `PUBLIC_WHATSAPP_NUMBER`          | Número con prefijo, para enlaces de WhatsApp |
+| Variable                          | Para qué sirve                        | Dónde vive                 |
+| --------------------------------- | ------------------------------------- | -------------------------- |
+| `PUBLIC_SUPABASE_URL`             | URL del proyecto (llega al navegador) | GitHub (CI) y `.env` local |
+| `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave publicable (llega al navegador) | GitHub (CI) y `.env` local |
+| `SUPABASE_SECRET_KEY`             | Secret key: solo la usa el servidor   | Cloudflare (secret)        |
+
+Las dos variables `PUBLIC_` son públicas por diseño (viajan al navegador) y
+se incrustan al compilar: por eso el flujo de integración continua las
+necesita. La secret key nunca sale del servidor y se lee en runtime del
+binding de Cloudflare, así que el CI no la necesita.
+
+La clave publicable también se puede llamar `PUBLIC_SUPABASE_ANON_KEY` (el
+nombre antiguo): el sitio acepta cualquiera de los dos.
 
 ## Rutas
 
@@ -146,6 +163,9 @@ administración de Supabase o el panel de Authentication.
   base de datos está disponible (en Cloudflare no hay sistema de archivos).
 - `src/lib/supabase.ts` corta el circuito cuando el proyecto no resuelve por
   DNS (un proyecto pausado no resuelve), así la primera visita no espera.
+- «Cerrar sesión» del panel borra la sesión de Supabase del navegador y
+  devuelve al usuario a la portada, que es lo que ve un cliente: el flujo
+  queda cerrado y no se puede volver al panel con el botón «atrás».
 
 ## Despliegue en Cloudflare
 
@@ -174,6 +194,18 @@ y, si no está, del entorno de compilación:
 npx wrangler secret put SUPABASE_SECRET_KEY
 ```
 
+Ese secret es lo único que hay que definir en Cloudflare: las dos variables
+públicas llegan en la compilación que hace el flujo de integración continua.
+
+### ¿Por qué un Worker y no Pages?
+
+Cloudflare Pages se-oriented a sitios estáticos. Este proyecto es SSR: tiene
+endpoints `/api/*`, el panel de administración y lectura de la base de
+datos en cada petición, así que necesita un runtime que ejecute código. El
+adaptador de Astro genera un **Worker** con los archivos estáticos como
+assets, que es exactamente lo que pide este sitio. En Pages habría que
+reescribir el proyecto como un sitio estático con funciones aparte.
+
 ## CI/CD
 
 `.github/workflows/ci-cd.yml` define dos trabajos:
@@ -186,12 +218,17 @@ npx wrangler secret put SUPABASE_SECRET_KEY
 En GitHub hay que configurar:
 
 - **Variables** del repositorio (`Settings → Secrets and variables → Actions →
-  Variables`): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_PUBLISHABLE_KEY`,
-  `PUBLIC_SITE_URL` y `PUBLIC_WHATSAPP_NUMBER`.
-- **Secretos**: `SUPABASE_SECRET_KEY`, `CLOUDFLARE_API_TOKEN` y
-  `CLOUDFLARE_ACCOUNT_ID`.
+  Variables`): solo `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+  (o `PUBLIC_SUPABASE_ANON_KEY`, el mismo valor con el nombre antiguo).
+- **Secretos**: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
 - El entorno `produccion` (opcional, sirve para pedir aprobación antes de
   desplegar).
+
+La secret key de Supabase **no** está en GitHub: es un secret del Worker
+(`npx wrangler secret put SUPABASE_SECRET_KEY`) y el servidor la lee en
+runtime. Si las variables se definen en el entorno `produccion` en lugar del
+repositorio, solo el trabajo de despliegue las ve: el de calidad compila
+igual, porque no prerenderiza ninguna página.
 
 El repositorio aún no tiene remoto: los flujos solo se ejecutarán cuando se
 conecte con GitHub (`git remote add origin ...`).
