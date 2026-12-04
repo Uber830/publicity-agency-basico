@@ -206,16 +206,16 @@
       ]
     },
     {
-      "name": "Vinilo plotter por m²",
+      "name": "Vinilo adhesivo por m²",
       "slug": "vinilo-plotter-por-m",
       "category": "gran-formato",
       "price": 28000,
-      "detail": "Vinilo adhesivo · plotter 3,2 m",
-      "description": "Vinilo adhesivo · plotter 3,2 m · precio base por unidad, sin IVA.",
+      "detail": "Vinilo adhesivo · hasta 3,2 m",
+      "description": "Vinilo adhesivo · hasta 3,2 m de ancho · precio base por unidad, sin IVA.",
       "image_url": "/img/rotulacion.jpg",
       "tags": [
         "vinilo",
-        "plotter",
+        "rotulacion",
         "adhesivo"
       ],
       "featured": false,
@@ -758,13 +758,13 @@
       "slug": "gran-formato",
       "index_label": "02 — GRAN FORMATO Y ROTULACIÓN",
       "title": "Gran formato y rotulación",
-      "summary": "Plotter de 3,2 metros para lonas, vinilos cast, sustrativos y adhesivos. Rotulación de vehículos, fachadas y vidriería, con instalación en sitio.",
+      "summary": "Lonas, vinilos cast, sustrativos y adhesivos de hasta 3,2 metros de ancho. Rotulación de vehículos, fachadas y vidriería, con instalación en sitio.",
       "body": "Ancho máximo · Tiempo de entrega",
       "chips": [
         "Lonas, banners y mesh para fachadas",
         "Rotulación integral de vehículos y flota",
         "Fondo de vinilo para vidrierías y offices",
-        "Plotter de adhesivos, calcomanías y señalética"
+        "Vinilo de adhesivos, calcomanías y señalética"
       ],
       "image_url": "/img/gran-formato.jpg",
       "active": true,
@@ -773,7 +773,7 @@
         "Lonas, banners y mesh para fachadas",
         "Rotulación integral de vehículos y flota",
         "Fondo de vinilo para vidrierías y offices",
-        "Plotter de adhesivos, calcomanías y señalética",
+        "Vinilo de adhesivos, calcomanías y señalética",
         "Piso vinílico y señalización de piso",
         "Instalación y retiro en sitio"
       ],
