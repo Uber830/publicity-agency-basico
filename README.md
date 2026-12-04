@@ -8,6 +8,12 @@ Stack: **Astro** en modo SSR, **Tailwind CSS v4** (solo utilidades),
 **TypeScript**, **Supabase** (base de datos, Storage y Auth) y **Zod** para
 validar todo lo que entra por la API.
 
+La cadena de herramientas es **Vite+**: un solo archivo `vite.config.ts` con
+los bloques de `lint` (Oxlint), `fmt` (Oxfmt), `test` (Vitest 5), `check`
+(formato + lint + tipos) y `staged` (lo que se revisa antes de cada commit).
+Astro sigue siendo el framework de la aplicación: `npm run dev` y
+`npm run build` son de Astro.
+
 ## Puesta en marcha
 
 ```bash
@@ -18,36 +24,36 @@ npm run dev               # http://localhost:4321
 
 Variables de entorno:
 
-| Variable | Para qué sirve |
-| --- | --- |
-| `PUBLIC_SUPABASE_URL` | URL del proyecto (llega al navegador) |
-| `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave publicable (llega al navegador) |
-| `SUPABASE_SECRET_KEY` | Secret key: solo la usa el servidor |
-| `PUBLIC_SITE_URL` | URL pública del sitio |
-| `PUBLIC_WHATSAPP_NUMBER` | Número con prefijo, para enlaces de WhatsApp |
+| Variable                          | Para qué sirve                               |
+| --------------------------------- | -------------------------------------------- |
+| `PUBLIC_SUPABASE_URL`             | URL del proyecto (llega al navegador)        |
+| `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave publicable (llega al navegador)        |
+| `SUPABASE_SECRET_KEY`             | Secret key: solo la usa el servidor          |
+| `PUBLIC_SITE_URL`                 | URL pública del sitio                        |
+| `PUBLIC_WHATSAPP_NUMBER`          | Número con prefijo, para enlaces de WhatsApp |
 
 ## Rutas
 
-| Ruta | Contenido |
-| --- | --- |
-| `/` | Portada: propuesta de valor, servicios, catálogo destacado y proceso |
-| `/servicios` | Las seis líneas de negocio con sus fichas técnicas |
-| `/catalogo` | Catálogo filtrable con buscador, orden y cotización al carrito |
-| `/nosotros` | Quiénes somos, proceso, equipo y equipos |
-| `/contacto` | Cotizador en cuatro pasos y datos de contacto |
-| `/admin` | Panel de administración (Supabase Auth) |
-| `/404` | Página de error |
+| Ruta         | Contenido                                                            |
+| ------------ | -------------------------------------------------------------------- |
+| `/`          | Portada: propuesta de valor, servicios, catálogo destacado y proceso |
+| `/servicios` | Las seis líneas de negocio con sus fichas técnicas                   |
+| `/catalogo`  | Catálogo filtrable con buscador, orden y cotización al carrito       |
+| `/nosotros`  | Quiénes somos, nuestra historia y el proceso                         |
+| `/contacto`  | Cotizador en cuatro pasos y datos de contacto                        |
+| `/admin`     | Panel de administración (Supabase Auth)                              |
+| `/404`       | Página de error                                                      |
 
 ### API
 
-| Endpoint | Método | Qué hace |
-| --- | --- | --- |
-| `/api/cotizacion` | POST | Recibe el cotizador, valida con zod y guarda la cotización |
-| `/api/admin/products` | GET, POST, PATCH, DELETE | CRUD del catálogo |
-| `/api/admin/services` | GET, POST, PATCH, DELETE | CRUD de servicios |
-| `/api/admin/quotes` | GET, PATCH | Lista cotizaciones y cambia su estado |
-| `/api/admin/settings` | GET, PATCH | Datos de la empresa (`site_settings`) |
-| `/api/admin/upload` | GET, POST | Lista y sube imágenes al bucket `productos` |
+| Endpoint              | Método                   | Qué hace                                                   |
+| --------------------- | ------------------------ | ---------------------------------------------------------- |
+| `/api/cotizacion`     | POST                     | Recibe el cotizador, valida con zod y guarda la cotización |
+| `/api/admin/products` | GET, POST, PATCH, DELETE | CRUD del catálogo                                          |
+| `/api/admin/services` | GET, POST, PATCH, DELETE | CRUD de servicios                                          |
+| `/api/admin/quotes`   | GET, PATCH               | Lista cotizaciones y cambia su estado                      |
+| `/api/admin/settings` | GET, PATCH               | Datos de la empresa (`site_settings`)                      |
+| `/api/admin/upload`   | GET, POST                | Lista y sube imágenes al bucket `productos`                |
 
 Todos los endpoints `/api/admin/*` exigen un token de Supabase Auth y que el
 usuario esté en la tabla `public.admins`.
@@ -123,14 +129,38 @@ on conflict (user_id) do nothing;
 ## Comandos
 
 ```bash
-npm run dev      # servidor de desarrollo
-npm run check    # astro check (tipos)
-npm run build    # build SSR en dist/
-npm run preview  # sirve el build
-npm run seed     # regenera la migración de contenido
-npm run og       # genera public/img/og.png (necesita CHROME_BIN)
-npm run shots    # capturas de todas las vistas en shots/
+npm run dev        # servidor de desarrollo
+npm run build      # build SSR en dist/
+npm run preview    # sirve el build
+npm run check      # astro check (tipos de los archivos .astro)
+npm run lint       # oxlint
+npm run fmt        # oxfmt (formatea el código)
+npm test           # vitest (modo nodo)
+npm run test:watch # vitest en modo interactivo
+npm run verify     # vp check (formato + lint + tipos) + pruebas
+npm run seed       # regenera la migración de contenido
+npm run og         # genera public/img/og.png (necesita CHROME_BIN)
+npm run shots      # capturas de todas las vistas en shots/
 ```
+
+### Pruebas
+
+La suite corre en modo nodo, sin navegador ni servidor:
+
+| Suite         | Qué cubre                                                                 |
+| ------------- | ------------------------------------------------------------------------- |
+| `tests/unit`  | `slugify`, respuestas JSON, esquemas zod, marca y etiquetas de categoría  |
+| `tests/views` | Renderizado de las seis páginas, el 404, el panel y los componentes       |
+| `tests/api`   | Cotización pública (201, 400, 422 y 429) y endpoints del panel (401, 403) |
+
+Los datos salen del contenido semilla (`src/data/seed.json`) y Supabase está
+simulado, así que la suite funciona sin red y sin base de datos.
+
+### Commits
+
+El hook de pre-commit (`.vite-hooks/pre-commit`) ejecuta `vp staged`, que
+revisa formato, lint y tipos de los archivos que se van a versionar. Los
+mensajes siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/).
 
 ### Validación con Playwright
 
@@ -141,10 +171,6 @@ alguna biblioteca del sistema, ejecuta el navegador con:
 export LD_LIBRARY_PATH=/tmp/chromedeps/extracted/usr/lib/x86_64-linux-gnu
 ```
 
-| Script | Qué valida |
-| --- | --- |
+| Script                   | Qué valida                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | `node scripts/shoot.mjs` | Todas las vistas (escritorio y móvil): errores de consola, elementos `.reveal` sin mostrar y desbordamiento horizontal |
-| `node scripts/review.mjs` | Capturas a tamaño ventana para revisión visual rápida |
-| `node scripts/qa-wizard.mjs` | Carrito del catálogo, chips de adicionales y envío completo del cotizador |
-| `node scripts/qa-admin.mjs` | Vistas internas del panel con la API interceptada (para revisar el panel sin depender de Supabase) |
-| `node scripts/qa-tema.mjs` | Conmutador de tema (persistencia y navegación) y galería de imágenes del producto |
