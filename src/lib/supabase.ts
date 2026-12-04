@@ -1,5 +1,4 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { lookup } from "node:dns/promises";
 import { env } from "./env";
 
 /** Timeout de cada llamada a Supabase: si el proyecto está caído, no colgamos. */
@@ -26,9 +25,10 @@ let verificadoHasta = 0;
 let verificadoOk = false;
 
 /**
- * Un proyecto de Supabase pausado no resuelve por DNS. Comprobarlo es
+ * Un proyecto de Supabase pausado o sin red no responde. Comprobarlo es
  * mucho más rápido que esperar el timeout de cada consulta, y evita que
- * la primera visita espere varios segundos.
+ * la primera visita espere varios segundos. El sondeo es un HEAD al API:
+ * funciona igual en Node y en Cloudflare Workers.
  */
 export async function supabaseAlcanzable(): Promise<boolean> {
   if (!env.url) return false;
@@ -36,7 +36,10 @@ export async function supabaseAlcanzable(): Promise<boolean> {
   if (Date.now() < verificadoHasta) return verificadoOk;
 
   try {
-    await lookup(new URL(env.url).hostname);
+    await fetch(env.url + "/rest/v1/", {
+      method: "HEAD",
+      signal: AbortSignal.timeout(2000),
+    });
     verificadoOk = true;
   } catch {
     verificadoOk = false;

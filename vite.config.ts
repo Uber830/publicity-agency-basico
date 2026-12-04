@@ -17,7 +17,7 @@ export default defineConfig(async (env) => {
     ...astro,
     lint: {
       options: { typeAware: true, typeCheck: true },
-      ignorePatterns: ["dist/**", ".astro/**", "public/**", "shots/**"],
+      ignorePatterns: ["dist/**", ".astro/**", "public/**", "shots/**", ".wrangler/**"],
       overrides: [
         {
           // El cliente falso de Supabase imita el constructor de consultas,
@@ -38,6 +38,7 @@ export default defineConfig(async (env) => {
         "shots/**",
         "src/styles/**",
         "src/data/**",
+        ".wrangler/**",
       ],
     },
     test: {

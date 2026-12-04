@@ -15,13 +15,14 @@
     "test": "vp test",
     "test:watch": "vp test watch",
     "verify": "vp check && vp test",
+    "deploy": "wrangler deploy",
+    "preview:cloudflare": "wrangler dev",
     "seed": "node scripts/generate-seed-sql.mjs",
     "og": "node scripts/generate-og.mjs",
     "shots": "node scripts/shoot.mjs",
     "prepare": "vp config"
   },
   "dependencies": {
-    "@astrojs/node": "11.1.15",
     "@supabase/supabase-js": "2.120.0",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.14",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/vite-plugin-astro": "0.1.4",
     "@fontsource/anton": "5.3.0",
     "@fontsource/bricolage-grotesque": "5.3.0",
@@ -38,7 +40,8 @@
     "@types/node": "26.6.11",
     "playwright-core": "1.65.2",
     "typescript": "5.9.3",
-    "vite-plus": "1.9.0"
+    "vite-plus": "1.9.0",
+    "wrangler": "^4.171.0"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"

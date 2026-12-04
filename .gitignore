@@ -21,8 +21,9 @@ shots/
 coverage/
 *.tsbuildinfo
 
-# Datos locales de la CLI de Supabase (enlace al proyecto)
+# Datos locales de la CLI de Supabase (enlace al proyecto) y de Wrangler
 supabase/.temp/
+.wrangler/
 
 # Editores y sistema
 .DS_Store

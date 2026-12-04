@@ -1,34 +1,5 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { hasSupabaseSecret } from "./env";
-import {
-  serverClient,
-  supabaseAlcanzable,
-  marcarSupabaseArriba,
-  marcarSupabaseCaido,
-} from "./supabase";
+import { serverClient } from "./supabase";
 import type { CartLine, Quote, QuoteInput, QuoteStatus } from "../types";
-
-/**
- * Respaldo en archivo para cuando Supabase no responde (proyecto pausado,
- * red caída o desarrollo local sin credenciales). Guarda en var/cotizaciones.json.
- */
-const ARCHIVO_LOCAL = join(process.cwd(), "var", "cotizaciones.json");
-
-async function leerLocales(): Promise<Quote[]> {
-  try {
-    const bruto = await readFile(ARCHIVO_LOCAL, "utf8");
-    const datos = JSON.parse(bruto);
-    return Array.isArray(datos) ? (datos as Quote[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-async function escribirLocales(cotizaciones: Quote[]): Promise<void> {
-  await mkdir(dirname(ARCHIVO_LOCAL), { recursive: true });
-  await writeFile(ARCHIVO_LOCAL, JSON.stringify(cotizaciones, null, 2), "utf8");
-}
 
 function totalDe(lineas: CartLine[]): number {
   return lineas.reduce((suma, linea) => suma + linea.price * linea.quantity, 0);
@@ -150,60 +121,13 @@ async function guardarEnSupabase(datos: QuoteInput, lineas: CartLine[]): Promise
   throw new Error("No se pudo generar una referencia única para la cotización");
 }
 
-async function guardarEnArchivo(datos: QuoteInput, lineas: CartLine[]): Promise<Quote> {
-  const locales = await leerLocales();
-  const anio = new Date().getFullYear();
-  const prefijo = "BAG-" + anio + "-";
-  const usados = locales.filter((c) => c.reference.startsWith(prefijo)).length;
-  const referencia = prefijo + String(usados + 1).padStart(4, "0");
-
-  const cotizacion: Quote = {
-    id: "local-" + Date.now().toString(36),
-    reference: referencia,
-    status: "nueva",
-    created_at: new Date().toISOString(),
-    tipo: datos.tipo,
-    cantidad: datos.cantidad,
-    fecha: datos.fecha,
-    detalle: datos.detalle,
-    producto: datos.producto,
-    adicionales: datos.adicionales,
-    nombre: datos.nombre,
-    empresa: datos.empresa,
-    email: datos.email,
-    telefono: datos.telefono,
-    ciudad: datos.ciudad,
-    notas: datos.notas,
-    newsletter: datos.newsletter,
-    total_estimate: totalDe(lineas),
-    lineas,
-  };
-
-  locales.unshift(cotizacion);
-  await escribirLocales(locales);
-  return cotizacion;
-}
-
-/** Crea una cotización. Usa Supabase y, si no responde, el archivo local. */
+/** Crea una cotización. */
 export async function crearCotizacion(
   datos: QuoteInput,
-): Promise<{ reference: string; source: "supabase" | "local" }> {
+): Promise<{ reference: string; source: "supabase" }> {
   const lineas = datos.lineas ?? [];
-  if (hasSupabaseSecret && (await supabaseAlcanzable())) {
-    try {
-      const cotizacion = await guardarEnSupabase(datos, lineas);
-      marcarSupabaseArriba();
-      return { reference: cotizacion.reference, source: "supabase" };
-    } catch (error) {
-      console.warn(
-        "[cotizaciones] Supabase no disponible, se guarda en el respaldo local:",
-        (error as Error).message,
-      );
-      marcarSupabaseCaido();
-    }
-  }
-  const cotizacion = await guardarEnArchivo(datos, lineas);
-  return { reference: cotizacion.reference, source: "local" };
+  const cotizacion = await guardarEnSupabase(datos, lineas);
+  return { reference: cotizacion.reference, source: "supabase" };
 }
 
 type QuoteRow = {
@@ -266,31 +190,19 @@ function aCotizacion(fila: QuoteRow): Quote {
   };
 }
 
-/** Lista las cotizaciones, de la fuente que esté disponible. */
+/** Lista las cotizaciones guardadas. */
 export async function listarCotizaciones(): Promise<{
   cotizaciones: Quote[];
-  source: "supabase" | "local";
+  source: "supabase";
 }> {
-  if (hasSupabaseSecret && (await supabaseAlcanzable())) {
-    try {
-      const client = serverClient();
-      const { data, error } = await client
-        .from("quotes")
-        .select("*, quote_items(*)")
-        .order("created_at", { ascending: false })
-        .limit(200);
-      if (error) throw new Error(error.message);
-      marcarSupabaseArriba();
-      return { cotizaciones: (data as QuoteRow[]).map(aCotizacion), source: "supabase" };
-    } catch (error) {
-      console.warn(
-        "[cotizaciones] Supabase no disponible, se listan las locales:",
-        (error as Error).message,
-      );
-      marcarSupabaseCaido();
-    }
-  }
-  return { cotizaciones: await leerLocales(), source: "local" };
+  const client = serverClient();
+  const { data, error } = await client
+    .from("quotes")
+    .select("*, quote_items(*)")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) throw new Error(error.message);
+  return { cotizaciones: (data as QuoteRow[]).map(aCotizacion), source: "supabase" };
 }
 
 /** Cambia el estado de una cotización. */
@@ -298,22 +210,13 @@ export async function actualizarEstadoCotizacion(
   id: string,
   status: QuoteStatus,
 ): Promise<Quote | null> {
-  if (hasSupabaseSecret && !id.startsWith("local-")) {
-    const client = serverClient();
-    const { data, error } = await client
-      .from("quotes")
-      .update({ status })
-      .eq("id", id)
-      .select("*, quote_items(*)")
-      .single();
-    if (error) throw new Error(error.message);
-    return aCotizacion(data as QuoteRow);
-  }
-
-  const locales = await leerLocales();
-  const indice = locales.findIndex((cotizacion) => cotizacion.id === id);
-  if (indice === -1) return null;
-  locales[indice] = { ...locales[indice], status };
-  await escribirLocales(locales);
-  return locales[indice];
+  const client = serverClient();
+  const { data, error } = await client
+    .from("quotes")
+    .update({ status })
+    .eq("id", id)
+    .select("*, quote_items(*)")
+    .single();
+  if (error) throw new Error(error.message);
+  return aCotizacion(data as QuoteRow);
 }
