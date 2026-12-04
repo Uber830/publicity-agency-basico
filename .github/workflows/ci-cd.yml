@@ -19,6 +19,12 @@ jobs:
   calidad:
     name: Calidad
     runs-on: ubuntu-latest
+    env:
+      # Las dos unicas variables que necesita la compilacion: son publicas por
+      # diseno (viajan al navegador) y se incrustan al compilar. El resto de
+      # la configuracion vive en Cloudflare.
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.PUBLIC_SUPABASE_ANON_KEY }}
     steps:
       - name: Codigo
         uses: actions/checkout@v4
@@ -46,12 +52,6 @@ jobs:
 
       - name: Compilar
         run: npm run build
-        env:
-          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
-          PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-          PUBLIC_WHATSAPP_NUMBER: ${{ vars.PUBLIC_WHATSAPP_NUMBER }}
-          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
 
       - name: Guardar la compilacion
         uses: actions/upload-artifact@v4
@@ -66,6 +66,12 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: produccion
+    env:
+      # Mismas dos variables que en el trabajo de calidad: la secret key de
+      # Supabase no pasa por aqui, se lee en runtime del Worker desde el
+      # secret SUPABASE_SECRET_KEY de Cloudflare.
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.PUBLIC_SUPABASE_ANON_KEY }}
     steps:
       - name: Codigo
         uses: actions/checkout@v4
@@ -81,12 +87,6 @@ jobs:
 
       - name: Compilar
         run: npm run build
-        env:
-          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
-          PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-          PUBLIC_WHATSAPP_NUMBER: ${{ vars.PUBLIC_WHATSAPP_NUMBER }}
-          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
 
       - name: Desplegar el Worker
         uses: cloudflare/wrangler-action@v3

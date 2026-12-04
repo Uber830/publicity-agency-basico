@@ -11,4 +11,9 @@
   "observability": {
     "enabled": true,
   },
+  // La secret key de Supabase no es una variable de este archivo: es un
+  // secret de Cloudflare que el servidor lee en runtime.
+  //   npx wrangler secret put SUPABASE_SECRET_KEY
+  // Asi el flujo de integracion continua solo maneja las dos variables
+  // publicas del sitio.
 }
