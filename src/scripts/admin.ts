@@ -18,7 +18,6 @@ const estado: AdminState = {
   cotizaciones: [],
   medios: [],
   marca: normalizeBrand(null),
-  fuente: "—",
 };
 
 const VISTAS = ["panel", "productos", "servicios", "cotizaciones", "medios", "ajustes"] as const;
@@ -29,7 +28,7 @@ const TITULOS: Record<Vista, { titulo: string; sub: string }> = {
   productos: { titulo: "Productos", sub: "Alta, edición y baja del catálogo." },
   servicios: { titulo: "Servicios", sub: "Textos y listas de las líneas de negocio." },
   cotizaciones: { titulo: "Cotizaciones", sub: "Solicitudes recibidas desde el cotizador." },
-  medios: { titulo: "Imágenes", sub: "Archivos subidos a Supabase Storage." },
+  medios: { titulo: "Imágenes", sub: "Imágenes disponibles para el catálogo." },
   ajustes: { titulo: "Ajustes", sub: "Datos de contacto de la empresa." },
 };
 
@@ -140,7 +139,7 @@ function marcarEstado(texto: string, alerta = false): void {
 /* Sesión                                                            */
 /* ------------------------------------------------------------------ */
 async function token(): Promise<string> {
-  if (!cliente) throw new Error("Supabase no está configurado en este entorno");
+  if (!cliente) throw new Error("El acceso no está configurado en este entorno");
   const { data } = await cliente.auth.getSession();
   const sesion = data.session;
   if (!sesion) throw new Error("Tu sesión expiró. Vuelve a entrar.");
@@ -178,8 +177,7 @@ async function iniciarSesion(evento: Event): Promise<void> {
   if (mensaje) mensaje.textContent = "";
   if (!cliente) {
     if (mensaje) {
-      mensaje.textContent =
-        "Faltan PUBLIC_SUPABASE_URL y PUBLIC_SUPABASE_PUBLISHABLE_KEY en el archivo .env";
+      mensaje.textContent = "Faltan las credenciales de acceso en la configuración del sitio";
     }
     return;
   }
@@ -233,10 +231,6 @@ async function cargarDatos(): Promise<void> {
     estado.cotizaciones = cotizaciones.cotizaciones ?? [];
     estado.medios = medios.medios ?? [];
     estado.marca = normalizeBrand(ajustes.marca);
-    estado.fuente = cotizaciones.source === "supabase" ? "Supabase" : "Respaldo local";
-
-    const fuente = $("#adm-fuente");
-    if (fuente) fuente.textContent = "Fuente de datos: " + estado.fuente;
 
     pintarTodo();
     marcarEstado("Todo guardado");
@@ -716,7 +710,7 @@ async function subirDesdeModal(archivo: File): Promise<void> {
       campo.value = actuales.join("\n");
     }
     pintarPreview([datos.medio.url]);
-    toast("Imagen subida a Supabase Storage");
+    toast("Imagen subida");
     await cargarDatos();
   } catch (error) {
     toast((error as Error).message);
@@ -1102,8 +1096,7 @@ async function iniciar(): Promise<void> {
   if (!cliente) {
     const mensaje = $("#adm-login-error");
     if (mensaje) {
-      mensaje.textContent =
-        "Faltan PUBLIC_SUPABASE_URL y PUBLIC_SUPABASE_PUBLISHABLE_KEY en el archivo .env";
+      mensaje.textContent = "Faltan las credenciales de acceso en la configuración del sitio";
     }
     return;
   }

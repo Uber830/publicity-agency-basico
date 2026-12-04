@@ -115,7 +115,6 @@ export type AdminState = {
   cotizaciones: Quote[];
   medios: MediaAsset[];
   marca: Brand;
-  fuente: string;
 };
 
 /** Sesión de un administrador validado. */
