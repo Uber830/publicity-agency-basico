@@ -1,9 +1,29 @@
+# Dependencias y artefactos de build
 node_modules/
 dist/
 .astro/
-.DS_Store
+.output/
+.vercel/
+.netlify/
+
+# Variables de entorno (nunca se versionan credenciales)
 .env
-.env.local
+.env.*
+!.env.example
+
+# Datos locales, respaldos y capturas
 var/
 shots/
-.design/
+
+# Vite+ / Vitest / TypeScript
+.vite-hooks/_/
+.vitest/
+coverage/
+*.tsbuildinfo
+
+# Editores y sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
