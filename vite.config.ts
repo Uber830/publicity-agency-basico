@@ -17,6 +17,9 @@ export default defineConfig(async (env) => {
     ...astro,
     lint: {
       options: { typeAware: true, typeCheck: true },
+      plugins: ["eslint", "oxc", "typescript", "unicorn", "import"],
+      // Los imports van siempre al principio del archivo.
+      rules: { "import/first": "error" },
       ignorePatterns: ["dist/**", ".astro/**", "public/**", "shots/**", ".wrangler/**"],
       overrides: [
         {
