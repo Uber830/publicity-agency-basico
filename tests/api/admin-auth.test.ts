@@ -1,4 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
+import { requireAdmin } from "../../src/lib/admin";
+import { GET as GET_PRODUCTOS } from "../../src/pages/api/admin/products";
+import { contexto, peticionAdmin } from "../helpers/api";
+import { estadoCliente, reiniciarCliente } from "../helpers/supabase";
 
 vi.mock("../../src/lib/supabase", async () => {
   const { clienteFalso } = await import("../helpers/supabase");
@@ -9,11 +13,6 @@ vi.mock("../../src/lib/supabase", async () => {
     marcarSupabaseCaido: () => {},
   };
 });
-
-import { requireAdmin } from "../../src/lib/admin";
-import { GET as GET_PRODUCTOS } from "../../src/pages/api/admin/products";
-import { contexto, peticionAdmin } from "../helpers/api";
-import { estadoCliente, reiniciarCliente } from "../helpers/supabase";
 
 describe("guardia de sesión del panel", () => {
   beforeEach(() => {

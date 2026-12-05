@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
+import { POST } from "../../src/pages/api/cotizacion";
+import { contexto, peticionJson } from "../helpers/api";
 
 vi.mock("../../src/lib/quotes", async (importOriginal) => {
   const real = await importOriginal<typeof import("../../src/lib/quotes")>();
@@ -10,9 +12,6 @@ vi.mock("../../src/lib/quotes", async (importOriginal) => {
     })),
   };
 });
-
-import { POST } from "../../src/pages/api/cotizacion";
-import { contexto, peticionJson } from "../helpers/api";
 
 const COTIZACION = {
   tipo: "Impresión offset",

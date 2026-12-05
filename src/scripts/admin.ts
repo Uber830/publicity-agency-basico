@@ -7,10 +7,12 @@
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { normalizeBrand } from "../lib/brand";
+import { cerrarSesion } from "../lib/sesion";
 import type { AdminState, Brand, MediaAsset, ProductRow, Quote, ServiceRow } from "../types";
 
 const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
+const SUPABASE_PUBLISHABLE_KEY =
+  import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 const estado: AdminState = {
   productos: [],
@@ -194,14 +196,22 @@ async function iniciarSesion(evento: Event): Promise<void> {
   await abrirPanel();
 }
 
-async function cerrarSesion(): Promise<void> {
-  if (cliente) await cliente.auth.signOut();
-  const app = $("#adm-app");
-  const login = $("#adm-login");
-  if (app) app.hidden = true;
-  if (login) login.style.display = "";
+/**
+ * Cierra la sesión del administrador y lo devuelve al sitio público.
+ *
+ * La sesión se borra del navegador y el usuario sale del panel hacia la
+ * portada, que es lo que ve un cliente: el flujo queda cerrado, sin dejar la
+ * puerta abierta al panel.
+ */
+async function salirDelPanel(): Promise<void> {
+  const boton = $("#adm-salir") as HTMLButtonElement | null;
+  if (boton) {
+    boton.disabled = true;
+    boton.textContent = "Cerrando sesión…";
+  }
   const clave = document.getElementById("adm-password") as HTMLInputElement | null;
   if (clave) clave.value = "";
+  await cerrarSesion(cliente, () => window.location.assign("/"));
 }
 
 async function abrirPanel(): Promise<void> {
@@ -993,7 +1003,7 @@ function registrarEventos(): void {
     void iniciarSesion(evento);
   });
   $("#adm-salir")?.addEventListener("click", () => {
-    void cerrarSesion();
+    void salirDelPanel();
   });
   $("#adm-recargar")?.addEventListener("click", () => {
     void cargarDatos();
