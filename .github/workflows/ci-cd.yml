@@ -20,9 +20,7 @@ jobs:
     name: Calidad
     runs-on: ubuntu-latest
     env:
-      # Las dos unicas variables que necesita la compilacion: son publicas por
-      # diseno (viajan al navegador) y se incrustan al compilar. El resto de
-      # la configuracion vive en Cloudflare.
+      # Las dos variables publicas del sitio: se incrustan al compilar.
       PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
       PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.PUBLIC_SUPABASE_ANON_KEY }}
     steps:
@@ -67,9 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: produccion
     env:
-      # Mismas dos variables que en el trabajo de calidad: la secret key de
-      # Supabase no pasa por aqui, se lee en runtime del Worker desde el
-      # secret SUPABASE_SECRET_KEY de Cloudflare.
+      # La secret key no pasa por aqui: se lee del binding de Cloudflare.
       PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
       PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY || vars.PUBLIC_SUPABASE_ANON_KEY }}
     steps:
