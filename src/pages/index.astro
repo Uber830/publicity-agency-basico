@@ -7,6 +7,13 @@ import { getProducts, getServices } from "../lib/data";
 import { marqueeItems } from "../data/seed";
 
 const [products, services] = await Promise.all([getProducts(true), getServices()]);
+
+/** Fotos del carrusel del hero. Para cambiarlas, edita esta lista. */
+const slides = [
+  { src: "/img/hero-taller.jpg", alt: "Detalle del taller de impresión" },
+  { src: "/img/taller.jpg", alt: "Taller de impresión con mesas de corte y pilas de papel" },
+  { src: "/img/gran-formato.jpg", alt: "Impresora de gran formato imprimiendo un banner" },
+];
 ---
 
 <Base
@@ -39,7 +46,75 @@ const [products, services] = await Promise.all([getProducts(true), getServices()
         </div>
       </div>
       <div class="hero__media reveal">
-        <img src="/img/hero-taller.jpg" alt="Detalle del taller de impresión" />
+        <div
+          class="carousel"
+          data-carousel
+          data-interval="5000"
+          role="group"
+          aria-roledescription="carrusel"
+          aria-label="Fotos del taller de impresión"
+        >
+          {
+            slides.map((slide, i) => (
+              <img
+                class:list={["carousel__slide", { "is-active": i === 0 }]}
+                src={slide.src}
+                alt={slide.alt}
+                data-carousel-slide
+                aria-hidden={i === 0 ? undefined : "true"}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            ))
+          }
+          <button
+            class="carousel__arrow carousel__arrow--prev"
+            type="button"
+            data-carousel-prev
+            aria-label="Foto anterior"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15 5l-7 7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button
+            class="carousel__arrow carousel__arrow--next"
+            type="button"
+            data-carousel-next
+            aria-label="Foto siguiente"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 5l7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="carousel__dots">
+            {
+              slides.map((_, i) => (
+                <button
+                  class:list={["carousel__dot", { "is-active": i === 0 }]}
+                  type="button"
+                  data-carousel-dot={i}
+                  aria-label={`Ver foto ${i + 1} de ${slides.length}`}
+                  aria-current={i === 0 ? "true" : "false"}
+                />
+              ))
+            }
+          </div>
+        </div>
         <span class="hero__note">Entrega en 48 h</span>
         <div class="hero__spec">
           <b>Offset 4/4 + barniz selectivo</b>

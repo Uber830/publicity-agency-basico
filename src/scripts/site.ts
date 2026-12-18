@@ -757,6 +757,97 @@ function galerias() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Carrusel del hero                                                  */
+/* ------------------------------------------------------------------ */
+function carrusel() {
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-slide]"));
+    const puntos = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-carousel-dot]"));
+    if (slides.length < 2) return;
+
+    const intervalo = Number(root.dataset.interval ?? "5000") || 5000;
+    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let actual = 0;
+    let temporizador = 0;
+
+    const mostrar = (indice: number) => {
+      actual = (indice + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const activo = i === actual;
+        slide.classList.toggle("is-active", activo);
+        slide.setAttribute("aria-hidden", activo ? "false" : "true");
+      });
+      puntos.forEach((punto, i) => {
+        const activo = i === actual;
+        punto.classList.toggle("is-active", activo);
+        punto.setAttribute("aria-current", activo ? "true" : "false");
+      });
+    };
+
+    const detener = () => {
+      window.clearInterval(temporizador);
+      temporizador = 0;
+    };
+    const iniciar = () => {
+      detener();
+      // Sin avance automático si el visitante pidió menos movimiento o la
+      // pestaña está en segundo plano.
+      if (reducido || document.hidden) return;
+      temporizador = window.setInterval(() => mostrar(actual + 1), intervalo);
+    };
+    const ir = (indice: number) => {
+      mostrar(indice);
+      iniciar(); // reinicia la cuenta: no salta justo después de un clic
+    };
+
+    root.querySelector("[data-carousel-prev]")?.addEventListener("click", () => ir(actual - 1));
+    root.querySelector("[data-carousel-next]")?.addEventListener("click", () => ir(actual + 1));
+    puntos.forEach((punto, i) => punto.addEventListener("click", () => ir(i)));
+
+    root.addEventListener("keydown", (evento) => {
+      const teclado = evento as KeyboardEvent;
+      if (teclado.key === "ArrowLeft") {
+        teclado.preventDefault();
+        ir(actual - 1);
+      }
+      if (teclado.key === "ArrowRight") {
+        teclado.preventDefault();
+        ir(actual + 1);
+      }
+    });
+
+    // Pausa con el cursor o el foco encima, y con la pestaña oculta.
+    root.addEventListener("pointerenter", detener);
+    root.addEventListener("pointerleave", iniciar);
+    root.addEventListener("focusin", detener);
+    root.addEventListener("focusout", (evento) => {
+      const destino = (evento as FocusEvent).relatedTarget as Node | null;
+      if (!root.contains(destino)) iniciar();
+    });
+    document.addEventListener("visibilitychange", () => (document.hidden ? detener() : iniciar()));
+
+    // Deslizar en táctil: el scroll vertical sigue siendo del navegador.
+    let inicioX: number | null = null;
+    root.addEventListener("pointerdown", (evento) => {
+      inicioX = (evento as PointerEvent).clientX;
+    });
+    root.addEventListener("pointercancel", () => {
+      inicioX = null;
+    });
+    root.addEventListener("pointerup", (evento) => {
+      if (inicioX === null) return;
+      const delta = (evento as PointerEvent).clientX - inicioX;
+      inicioX = null;
+      if (Math.abs(delta) < 40) return;
+      ir(delta < 0 ? actual + 1 : actual - 1);
+    });
+
+    mostrar(0);
+    iniciar();
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* Volver arriba                                                      */
 /* ------------------------------------------------------------------ */
 function toTop() {
@@ -805,6 +896,7 @@ function init() {
   wizard();
   chipsAdicionales();
   galerias();
+  carrusel();
   tema();
   toTop();
   scrollSuave();
